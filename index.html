@@ -3,913 +3,2657 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Imad Ud Din — AI Engineer</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Cabinet+Grotesk:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<title>Imad Ud Din — AI, ML &amp; Data Engineer</title>
+<meta name="description" content="Portfolio of Imad Ud Din — AI Engineer, Machine Learning &amp; Computer Vision Specialist, and Data Engineer &amp; Analyst from Islamabad, Pakistan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0b1120;--bg1:#0f1829;--bg2:#111e30;
-  --cyan:#38d9f5;--cyan2:#00b8d4;--blue:#4d8bff;--blue2:#2563eb;
-  --teal:#2ee8c0;--purple:#9b72ff;--white:#ffffff;
-  --w90:rgba(255,255,255,.92);--w70:rgba(255,255,255,.78);
-  --w40:rgba(255,255,255,.52);--w12:rgba(255,255,255,.14);
-  --w06:rgba(255,255,255,.08);--text:#ddeeff;--muted:#6b85a8;
-  --glass:rgba(255,255,255,.06);
-  --h:'Syne',sans-serif;--b:'JetBrains Mono',monospace;
+:root {
+  --bg: #ffffff;
+  --bg-sky: #ebf2ff;
+  --bg-sky-2: #e0ecff;
+  --bg-mint: #e8f7f4;
+  --bg-ice: #f3f7ff;
+  --navy: #122142;
+  --navy-2: #1b3160;
+  --surface: #ffffff;
+  --surface-soft: #f7faff;
+
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #5b6b82;
+  --border: rgba(18, 33, 66, 0.1);
+  --border-strong: rgba(18, 33, 66, 0.18);
+
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --blue-soft: #e6f0ff;
+  --blue-ring: rgba(37, 99, 235, 0.24);
+
+  --sky: #0284c7;
+  --teal: #0d9488;
+  --teal-soft: #e3f9f5;
+  --teal-ring: rgba(13, 148, 136, 0.25);
+
+  --violet: #6d28d9;
+  --violet-soft: #efeafd;
+
+  --amber: #d97706;
+  --amber-soft: #fef5e2;
+
+  --shadow-xs: 0 2px 6px rgba(18, 33, 66, 0.05);
+  --shadow-sm: 0 10px 26px -10px rgba(18, 33, 66, 0.1), 0 2px 6px rgba(18, 33, 66, 0.04);
+  --shadow-md: 0 20px 44px -14px rgba(18, 33, 66, 0.14), 0 4px 14px rgba(18, 33, 66, 0.05);
+  --shadow-lg: 0 28px 66px -16px rgba(37, 99, 235, 0.2), 0 10px 24px -6px rgba(18, 33, 66, 0.08);
+
+  --f-disp: 'Bricolage Grotesque', system-ui, sans-serif;
+  --f-serif: 'Instrument Serif', Georgia, serif;
+  --f-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --f-mono: 'JetBrains Mono', monospace;
+
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --max-w: 1220px;
 }
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Cabinet Grotesk',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
-.sh{color:var(--white)!important}
-.tlco,.pjc h3,.edu-deg,.ct-h2,.skc h3{color:var(--white)!important}
-.hero-name{color:var(--white)!important}
-.ban-text strong,.ctv,.tll li strong,.pjhl li strong{color:var(--white)!important}
-.tldesc,.hero-p,.ban-text,.ct-p,.edu-txt{color:rgba(200,220,245,.75)!important}
-.tll li,.pjhl li,.pjc p,.ss,.edu-txt{color:rgba(200,220,245,.58)!important}
-::-webkit-scrollbar{width:3px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:linear-gradient(var(--cyan),var(--blue));border-radius:3px}
-canvas#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
 
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:.9rem 4rem;background:rgba(11,17,32,.92);backdrop-filter:blur(24px);border-bottom:1px solid rgba(255,255,255,.1)}
-.logo{font-family:var(--b);font-size:.95rem;font-weight:700;background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.nav-links{display:flex;gap:2.2rem;list-style:none}
-.nav-links a{color:rgba(255,255,255,.42);text-decoration:none;font-size:.8rem;font-weight:500;transition:color .2s;position:relative}
-.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--cyan);transition:width .3s}
-.nav-links a:hover{color:var(--cyan)}
-.nav-links a:hover::after{width:100%}
-.hire-btn{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;border:none;padding:.4rem 1.2rem;border-radius:20px;font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;animation:hireGlow 2.5s ease infinite alternate;text-decoration:none;display:inline-flex;align-items:center}
-@keyframes hireGlow{from{box-shadow:0 0 8px rgba(41,121,255,.5)}to{box-shadow:0 0 22px rgba(0,229,255,.8),0 0 45px rgba(0,229,255,.3)}}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--f-body);
+  font-size: 15.5px;
+  line-height: 1.65;
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+button { font-family: inherit; cursor: pointer; }
+section[id] { scroll-margin-top: 84px; }
 
-/* HERO */
-#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:9rem 4rem 5rem;position:relative;z-index:1;overflow:hidden}
-.orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(80px);animation:orbFloat 10s ease-in-out infinite}
-.orb1{width:600px;height:600px;background:radial-gradient(circle,rgba(41,121,255,.18),transparent 70%);top:-200px;right:-150px}
-.orb2{width:450px;height:450px;background:radial-gradient(circle,rgba(0,229,255,.12),transparent 70%);bottom:-100px;left:-100px;animation-delay:-4s}
-.orb3{width:300px;height:300px;background:radial-gradient(circle,rgba(29,233,182,.1),transparent 70%);top:40%;right:20%;animation-delay:-7s}
-@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-20px,15px) scale(1.04)}66%{transform:translate(15px,-20px) scale(.97)}}
-.hero-wrap{position:relative;z-index:2;max-width:820px}
-.badge{display:inline-flex;align-items:center;gap:.6rem;background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.18);padding:.42rem 1.1rem;border-radius:100px;font-family:var(--b);font-size:.67rem;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:2rem;animation:fadeSlide .8s ease both}
-.live{width:7px;height:7px;border-radius:50%;background:#00e676;box-shadow:0 0 0 0 rgba(0,230,118,.7);animation:ping 1.8s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(0,230,118,.7)}70%{box-shadow:0 0 0 9px rgba(0,230,118,0)}100%{box-shadow:0 0 0 0 rgba(0,230,118,0)}}
-.hero-name{font-family:var(--h);font-weight:800;font-size:clamp(3.8rem,10vw,9rem);line-height:.9;letter-spacing:-3px;color:#fff;animation:fadeSlide .8s .1s ease both}
-.title-row{margin-top:1.2rem;display:flex;align-items:center;gap:1rem;animation:fadeSlide .8s .18s ease both;flex-wrap:wrap}
-.role-tag{background:rgba(41,121,255,.15);border:1px solid rgba(41,121,255,.3);color:var(--cyan);font-family:var(--b);font-size:.88rem;padding:.38rem 1rem;border-radius:5px;letter-spacing:.5px;min-width:140px;text-align:center}
-.role-sep{width:32px;height:1.5px;background:linear-gradient(90deg,var(--cyan),transparent)}
-.role-sub{font-family:var(--b);font-size:.8rem;color:var(--muted)}
-.hero-p{margin-top:1.5rem;max-width:580px;color:rgba(176,196,222,.6);font-size:.97rem;line-height:1.95;animation:fadeSlide .8s .25s ease both}
-.hero-p strong{color:rgba(176,196,222,.88);font-weight:700}
-.hero-links{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem;animation:fadeSlide .8s .28s ease both}
-.hl{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem 1rem;border-radius:6px;font-family:var(--b);font-size:.72rem;font-weight:700;text-decoration:none;letter-spacing:.5px;transition:all .2s;border:1.5px solid}
-.hl-gh{color:#fff;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.05)}
-.hl-gh:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.12);transform:translateY(-2px)}
-.hl-li{color:#4d9fff;border-color:rgba(77,159,255,.35);background:rgba(77,159,255,.08)}
-.hl-li:hover{border-color:#4d9fff;background:rgba(77,159,255,.18);transform:translateY(-2px)}
-.hl-cv{color:var(--teal);border-color:rgba(29,233,182,.28);background:rgba(29,233,182,.06)}
-.hl-cv:hover{border-color:var(--teal);background:rgba(29,233,182,.14);transform:translateY(-2px)}
-.hero-btns{margin-top:1.8rem;display:flex;gap:1rem;flex-wrap:wrap;animation:fadeSlide .8s .32s ease both}
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;font-family:var(--h);font-size:.85rem;font-weight:700;text-decoration:none;border-radius:7px;transition:all .25s;border:none;cursor:pointer}
-.btn-g{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;box-shadow:0 0 20px rgba(41,121,255,.35)}
-.btn-g:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(41,121,255,.55)}
-.btn-o{background:transparent;color:var(--cyan);border:1.5px solid rgba(0,229,255,.28)}
-.btn-o:hover{border-color:var(--cyan);background:rgba(0,229,255,.07);transform:translateY(-3px)}
-.stats{margin-top:3rem;display:flex;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:10px;overflow:hidden;width:fit-content;backdrop-filter:blur(12px);animation:fadeSlide .8s .4s ease both}
-.stat{padding:1.25rem 2.2rem;border-right:1px solid rgba(255,255,255,.07);text-align:center}
-.stat:last-child{border-right:none}
-.sn{font-family:var(--h);font-size:2.1rem;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;line-height:1}
-.sl{color:rgba(255,255,255,.35);font-size:.64rem;letter-spacing:1.5px;text-transform:uppercase;margin-top:.25rem;display:block}
-@keyframes fadeSlide{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+/* TOP SCROLL PROGRESS BAR */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  z-index: 200;
+  background: linear-gradient(90deg, var(--blue), #38bdf8, var(--teal));
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
 
-/* BANNER */
-.banner{position:relative;z-index:1;background:linear-gradient(135deg,rgba(41,121,255,.14),rgba(0,229,255,.07));border-top:1px solid rgba(0,229,255,.1);border-bottom:1px solid rgba(0,229,255,.1);padding:2.2rem 4rem;display:flex;align-items:center;gap:3rem}
-.ban-icon{font-size:2rem;filter:drop-shadow(0 0 10px var(--cyan));flex-shrink:0}
-.ban-label{font-family:var(--b);font-size:.67rem;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);margin-bottom:.3rem}
-.ban-text{color:rgba(176,196,222,.7);font-size:.9rem;line-height:1.8}
-.ban-text strong{color:#fff}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-ice); }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--navy-2); }
 
-/* LAYOUT */
-.wrap{max-width:1120px;margin:0 auto;padding:0 4rem}
-.sec{position:relative;z-index:1}
-.secpad{padding:7rem 0}
-.ey{font-family:var(--b);font-size:.67rem;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem}
-.ey::before{content:'';width:28px;height:1.5px;background:var(--cyan)}
-.sh{font-family:var(--h);font-size:clamp(2rem,4vw,2.9rem);font-weight:800;letter-spacing:-1.5px;color:#fff;margin-bottom:.6rem}
-.ss{color:rgba(255,255,255,.38);font-size:.88rem;max-width:460px;margin-bottom:3.5rem;line-height:1.75}
+.wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+section { position: relative; z-index: 1; }
+.pillars-grid > *, .exp-card > *, .projects-grid > *, .skills-grid > *, .edu-cred-grid > *, .cv-vault-grid > *, .contact-grid > * { min-width: 0; }
+.sec-pad { padding: 5.5rem 0; }
 
-/* GLASS CARD */
-.gc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;backdrop-filter:blur(20px);transition:border-color .3s,transform .3s,box-shadow .3s;position:relative;overflow:hidden}
-.gc::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.03),transparent 60%);pointer-events:none;border-radius:14px}
-.gc:hover{border-color:rgba(255,255,255,.22);transform:translateY(-5px);box-shadow:0 22px 55px rgba(0,0,0,.55),0 0 35px rgba(0,229,255,.07)}
+/* ALTERNATING COMPLEMENTARY SECTION BANDS */
+.band-white { background: #ffffff; }
+.band-sky {
+  background: linear-gradient(180deg, #e7f0ff 0%, #eef5ff 55%, #e4effe 100%);
+  border-top: 1px solid rgba(37, 99, 235, 0.1);
+  border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+}
+.band-ice {
+  background: linear-gradient(180deg, #f5f8ff 0%, #f0f6ff 100%);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.band-mint-sky {
+  background: linear-gradient(135deg, #e6f6f3 0%, #edf4ff 52%, #e9eefe 100%);
+  border-top: 1px solid rgba(13, 148, 136, 0.12);
+  border-bottom: 1px solid rgba(37, 99, 235, 0.12);
+}
+.band-periwinkle {
+  background: linear-gradient(135deg, #eaefff 0%, #e7f3fe 55%, #e5f6f3 100%);
+  border-top: 1px solid rgba(37, 99, 235, 0.12);
+}
+
+/* NAVIGATION */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 150;
+  padding: 0.75rem 1.5rem;
+  transition: padding 0.25s ease;
+}
+.site-nav.scrolled { padding: 0.5rem 1.5rem; }
+.nav-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(18, 33, 66, 0.12);
+  border-radius: 100px;
+  padding: 0.48rem 0.6rem 0.48rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  font-family: var(--f-disp);
+  font-weight: 800;
+  font-size: 1.02rem;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  white-space: nowrap;
+}
+.brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.18);
+  flex-shrink: 0;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0.42rem 0.82rem;
+  border-radius: 100px;
+  transition: color 0.2s, background 0.2s;
+}
+.nav-links a:hover { color: var(--navy); background: var(--bg-ice); }
+.nav-links a.active { color: #ffffff; background: var(--navy); }
+.nav-actions { display: flex; align-items: center; gap: 0.5rem; }
+.nav-cv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.92rem;
+  border-radius: 100px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-ice);
+  color: var(--navy);
+  font-size: 0.79rem;
+  font-weight: 700;
+  transition: all 0.2s;
+}
+.nav-cv-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+.nav-hire-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.5rem 1.08rem;
+  border-radius: 100px;
+  background: linear-gradient(135deg, var(--navy), var(--blue-dark));
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.79rem;
+  font-weight: 700;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.nav-hire-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -6px rgba(37, 99, 235, 0.48); }
+.menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-ice);
+  color: var(--navy);
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 4.5rem;
+  left: 1rem;
+  right: 1rem;
+  z-index: 149;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  padding: 1.1rem;
+  box-shadow: var(--shadow-lg);
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.mobile-menu.open { display: flex; animation: menuDrop 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes menuDrop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+.mobile-menu a {
+  text-decoration: none;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+}
+.mobile-menu a:hover { background: var(--bg-sky); color: var(--blue); }
+.mobile-menu-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 0.55rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ========================================================
+   HERO SECTION — TRUE 100VH WITH PORTRAIT & ANIMATIONS
+   ======================================================== */
+#hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5.25rem 0 2rem;
+  background:
+    radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.24) 0%, transparent 44%),
+    radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 46% 92%, rgba(13, 148, 136, 0.15) 0%, transparent 42%),
+    linear-gradient(135deg, #e7efff 0%, #f5f8ff 48%, #e4f5f2 100%);
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(37, 99, 235, 0.14);
+}
+.hero-grid-pattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(18, 33, 66, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0.15));
+}
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(55px);
+  will-change: transform;
+}
+.hero-orb-1 {
+  width: 360px;
+  height: 360px;
+  background: rgba(56, 189, 248, 0.25);
+  top: -70px;
+  right: 8%;
+  animation: orbDrift 11s ease-in-out infinite alternate;
+}
+.hero-orb-2 {
+  width: 300px;
+  height: 300px;
+  background: rgba(37, 99, 235, 0.16);
+  bottom: -60px;
+  left: -40px;
+  animation: orbDrift 14s ease-in-out infinite alternate-reverse;
+}
+@keyframes orbDrift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(26px, -22px) scale(1.08); }
+}
+
+.hero-wrap {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+.hero-grid > * { min-width: 0; }
+
+/* Hero Entrance Stagger */
+.hero-anim {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: heroEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes heroEnter {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.36rem 0.9rem;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  box-shadow: var(--shadow-xs);
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.95rem;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  animation: pulse 2s infinite;
+  flex-shrink: 0;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.hero-eyebrow {
+  font-family: var(--f-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 0.4rem;
+}
+.hero-title {
+  font-family: var(--f-disp);
+  font-weight: 800;
+  font-size: clamp(2.25rem, 4.1vw, 3.65rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--navy);
+}
+.hero-title .serif-em {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.12em;
+  background: linear-gradient(125deg, var(--blue), var(--teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-right: 0.06em;
+}
+
+/* Track Switcher Card inside 100vh Hero */
+.track-switcher {
+  margin-top: 1.15rem;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(18, 33, 66, 0.1);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow-sm);
+}
+.track-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.72rem;
+}
+.track-tab {
+  border: 1px solid var(--border);
+  background: var(--bg-ice);
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.4rem 0.8rem;
+  border-radius: 9px;
+  transition: all 0.2s;
+}
+.track-tab:hover { color: var(--navy); border-color: var(--blue-ring); }
+.track-tab.active {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+  box-shadow: 0 6px 14px -6px rgba(18, 33, 66, 0.4);
+}
+.track-desc {
+  font-size: 0.89rem;
+  color: var(--ink-2);
+  line-height: 1.58;
+  margin-bottom: 0.72rem;
+}
+.track-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.track-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.mini-pill {
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+  background: var(--blue-soft);
+  color: var(--blue-dark);
+  border: 1px solid rgba(37, 99, 235, 0.16);
+}
+.track-cv-link {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0f766e;
+  background: var(--teal-soft);
+  border: 1px solid var(--teal-ring);
+  padding: 0.3rem 0.68rem;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+.track-cv-link:hover { background: var(--teal); color: #ffffff; }
+
+.hero-ctas {
+  margin-top: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.4rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.87rem;
+  text-decoration: none;
+  border: none;
+  box-shadow: 0 12px 26px -8px rgba(37, 99, 235, 0.45);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.22) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+.btn-primary:hover::after { transform: translateX(100%); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 32px -8px rgba(37, 99, 235, 0.55); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.76rem 1.25rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.86rem;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-xs);
+  transition: all 0.22s ease;
+}
+.btn-secondary:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+
+.social-row {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.soc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.soc-pill:hover { border-color: var(--blue); color: var(--navy); transform: translateY(-1px); box-shadow: var(--shadow-xs); }
+
+/* HERO RIGHT — PORTRAIT SHOWCASE STAGE */
+.hero-portrait-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.portrait-stage {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 28px;
+  padding: 1.5rem 1.5rem 1.3rem;
+  box-shadow: 0 28px 64px -18px rgba(18, 33, 66, 0.18), 0 0 0 1px rgba(37, 99, 235, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.portrait-ring-wrap {
+  position: relative;
+  width: clamp(205px, 22vw, 258px);
+  height: clamp(205px, 22vw, 258px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: floatPortrait 5.5s ease-in-out infinite;
+}
+@keyframes floatPortrait {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.portrait-halo {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #2563eb, #38bdf8, #0d9488, #7c3aed, #2563eb);
+  animation: spinHalo 12s linear infinite;
+  opacity: 0.85;
+}
+@keyframes spinHalo { to { transform: rotate(360deg); } }
+.portrait-circle {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 5px;
+  background: #ffffff;
+  box-shadow: 0 18px 36px -10px rgba(18, 33, 66, 0.25);
+}
+.portrait-circle img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Floating orbital badges around portrait */
+.float-chip {
+  position: absolute;
+  z-index: 4;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(18, 33, 66, 0.1);
+  border-radius: 12px;
+  padding: 0.42rem 0.72rem;
+  box-shadow: var(--shadow-md);
+  font-family: var(--f-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+.fc-tl { top: 1rem; left: -0.9rem; animation: chipBob 4.6s ease-in-out infinite; }
+.fc-tr { top: 2.1rem; right: -0.9rem; color: #0f766e; animation: chipBob 5.2s ease-in-out infinite reverse; }
+.fc-bl { bottom: 6.2rem; left: -1rem; color: var(--blue-dark); animation: chipBob 5s ease-in-out infinite 0.5s; }
+@keyframes chipBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.portrait-caption {
+  width: 100%;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.pc-name {
+  font-family: var(--f-disp);
+  font-weight: 800;
+  font-size: 1.02rem;
+  color: var(--navy);
+}
+.pc-sub {
+  font-family: var(--f-mono);
+  font-size: 0.69rem;
+  color: var(--muted);
+}
+.pc-badge {
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+  border-radius: 100px;
+  background: var(--navy);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.hero-kpi-grid {
+  width: 100%;
+  max-width: 430px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.kpi-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.72rem 0.65rem;
+  text-align: center;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.2s, border-color 0.2s;
+}
+.kpi-card:hover { transform: translateY(-3px); border-color: var(--blue); }
+.kpi-val {
+  font-family: var(--f-disp);
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.1;
+}
+.kpi-lbl {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 0.16rem;
+}
+
+.scroll-cue {
+  margin-top: 1.2rem;
+  display: flex;
+  justify-content: center;
+}
+.scroll-cue a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--navy);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border);
+  padding: 0.34rem 0.85rem;
+  border-radius: 100px;
+  animation: cueBounce 2.2s ease-in-out infinite;
+}
+@keyframes cueBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* SECTION HEADERS */
+.sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 2.6rem;
+}
+.sec-eyebrow {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.sec-eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--teal));
+}
+.sec-title {
+  font-family: var(--f-disp);
+  font-size: clamp(1.85rem, 3.3vw, 2.7rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+  line-height: 1.12;
+}
+.sec-sub { max-width: 520px; color: var(--muted); font-size: 0.95rem; }
+
+/* THREE DISCIPLINES (COLOR-WASHED CARDS ON WHITE) */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+.pillar-card {
+  background: var(--card-bg, var(--surface-soft));
+  border: 1px solid var(--card-border, var(--border));
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.pillar-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4.5px;
+  background: var(--accent, var(--blue));
+}
+.pillar-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+.pillar-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.05rem; }
+.pillar-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
+  background: #ffffff;
+  box-shadow: var(--shadow-xs);
+}
+.pillar-badge {
+  font-family: var(--f-mono); font-size: 0.68rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em; padding: 0.28rem 0.68rem; border-radius: 100px;
+}
+.pillar-card h3 { font-family: var(--f-disp); font-size: 1.24rem; font-weight: 800; color: var(--navy); margin-bottom: 0.55rem; }
+.pillar-card p { font-size: 0.88rem; color: var(--ink-2); margin-bottom: 1.1rem; flex-grow: 1; }
+.pillar-tags { display: flex; flex-wrap: wrap; gap: 0.38rem; margin-bottom: 1.2rem; }
+.tag {
+  font-family: var(--f-mono); font-size: 0.7rem; font-weight: 600;
+  padding: 0.25rem 0.6rem; border-radius: 7px;
+  background: rgba(255, 255, 255, 0.9); border: 1px solid var(--border); color: var(--ink-2);
+}
+.pillar-foot {
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(18, 33, 66, 0.1);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cv-open-btn {
+  background: var(--navy);
+  color: #ffffff;
+  border: none;
+  font-family: var(--f-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 0.4rem 0.82rem;
+  border-radius: 8px;
+  transition: background 0.2s, transform 0.2s;
+}
+.cv-open-btn:hover { background: var(--blue); transform: translateY(-1px); }
+
+/* EXPERIENCE WITH ANIMATED VERTICAL TIMELINE RAIL */
+.exp-filters { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.filter-btn {
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--ink-2);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.48rem 0.98rem;
+  border-radius: 100px;
+  transition: all 0.2s;
+}
+.filter-btn:hover { border-color: var(--blue); color: var(--blue); }
+.filter-btn.active {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+  box-shadow: 0 8px 18px -6px rgba(18, 33, 66, 0.35);
+}
+
+.timeline-shell {
+  position: relative;
+  padding-left: 2.25rem;
+}
+.timeline-track {
+  position: absolute;
+  left: 9px;
+  top: 16px;
+  bottom: 16px;
+  width: 3px;
+  background: rgba(37, 99, 235, 0.16);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.timeline-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--blue), var(--teal));
+  transform-origin: top center;
+  transform: scaleY(0.15);
+  transition: transform 0.15s linear;
+}
+.timeline { display: flex; flex-direction: column; gap: 1.5rem; }
+.exp-node { position: relative; }
+.exp-node-dot {
+  position: absolute;
+  left: -2.25rem;
+  top: 2rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 4px solid var(--blue);
+  box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.14);
+  z-index: 2;
+}
+.exp-card {
+  background: #ffffff;
+  border: 1px solid rgba(37, 99, 235, 0.14);
+  border-radius: var(--radius-lg);
+  padding: 1.9rem;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 265px minmax(0, 1fr);
+  gap: 1.9rem;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.exp-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--blue-ring); }
+.exp-meta {
+  display: flex; flex-direction: column; gap: 0.6rem;
+  border-right: 1px solid var(--border); padding-right: 1.4rem;
+}
+.exp-period {
+  font-family: var(--f-mono); font-size: 0.73rem; font-weight: 700;
+  color: #ffffff; background: var(--navy);
+  width: fit-content; padding: 0.28rem 0.75rem; border-radius: 100px;
+}
+.exp-company { font-family: var(--f-disp); font-size: 1.3rem; font-weight: 800; color: var(--navy); line-height: 1.2; }
+.exp-loc { font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+.exp-roles { display: flex; flex-direction: column; gap: 0.3rem; margin-top: 0.2rem; }
+.exp-role-chip {
+  font-size: 0.78rem; font-weight: 700; color: var(--ink-2);
+  display: flex; align-items: center; gap: 0.45rem;
+}
+.exp-role-chip::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0;
+}
+.exp-metrics { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.95rem; }
+.metric-badge {
+  font-family: var(--f-mono); font-size: 0.7rem; font-weight: 700;
+  padding: 0.28rem 0.68rem; border-radius: 8px;
+  background: var(--teal-soft); color: #0f766e; border: 1px solid var(--teal-ring);
+}
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+.exp-bullets li { position: relative; padding-left: 1.25rem; font-size: 0.9rem; color: var(--ink-2); }
+.exp-bullets li::before { content: '→'; position: absolute; left: 0; top: 0; color: var(--blue); font-weight: 800; }
+.exp-bullets li strong { color: var(--navy); }
+.exp-bullets li.is-hidden { display: none; }
+.exp-track-pill {
+  font-family: var(--f-mono); font-size: 0.63rem; font-weight: 700;
+  text-transform: uppercase; padding: 0.14rem 0.46rem; border-radius: 5px; margin-right: 0.4rem; vertical-align: middle;
+}
+.tp-ai { background: var(--blue-soft); color: var(--blue-dark); }
+.tp-ml { background: var(--violet-soft); color: var(--violet); }
+.tp-de { background: var(--teal-soft); color: var(--teal); }
+
+/* PROJECTS GALLERY */
+.projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.45rem; }
+.proj-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.proj-card:hover { transform: translateY(-7px); box-shadow: var(--shadow-lg); border-color: var(--blue-ring); }
+.proj-card.hidden-card { display: none; }
+.proj-cover {
+  position: relative;
+  background: var(--bg-ice);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+.proj-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.proj-card:hover .proj-cover img { transform: scale(1.045); }
+.proj-cat-badge {
+  position: absolute; top: 0.78rem; left: 0.78rem;
+  font-family: var(--f-mono); font-size: 0.67rem; font-weight: 700;
+  padding: 0.28rem 0.68rem; border-radius: 100px;
+  background: rgba(255, 255, 255, 0.95); border: 1px solid var(--border); color: var(--navy); box-shadow: var(--shadow-xs);
+}
+.proj-num-badge {
+  position: absolute; top: 0.78rem; right: 0.78rem;
+  font-family: var(--f-mono); font-size: 0.67rem; font-weight: 700;
+  padding: 0.25rem 0.55rem; border-radius: 8px;
+  background: var(--navy); color: #ffffff;
+}
+.proj-body { padding: 1.4rem; display: flex; flex-direction: column; flex: 1; }
+.proj-title { font-family: var(--f-disp); font-size: 1.14rem; font-weight: 800; color: var(--navy); line-height: 1.28; margin-bottom: 0.5rem; }
+.proj-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.9rem; line-height: 1.58; }
+.proj-metrics { display: flex; flex-wrap: wrap; gap: 0.36rem; margin-bottom: 0.9rem; }
+.pm-chip {
+  font-family: var(--f-mono); font-size: 0.66rem; font-weight: 700;
+  padding: 0.22rem 0.55rem; border-radius: 6px; background: var(--blue-soft); color: var(--blue-dark);
+}
+.proj-highlights {
+  list-style: none; display: flex; flex-direction: column; gap: 0.34rem;
+  margin-bottom: 1rem; padding-top: 0.78rem; border-top: 1px solid var(--border);
+}
+.proj-highlights li { font-size: 0.79rem; color: var(--ink-2); padding-left: 0.92rem; position: relative; }
+.proj-highlights li::before { content: '•'; position: absolute; left: 0; color: var(--blue); font-weight: 900; }
+.proj-stack { display: flex; flex-wrap: wrap; gap: 0.32rem; margin-bottom: 1.08rem; }
+.proj-actions {
+  margin-top: auto; display: grid; grid-template-columns: 1fr auto; gap: 0.55rem;
+  padding-top: 0.85rem; border-top: 1px solid var(--border);
+}
+.btn-card-detail {
+  padding: 0.56rem 0.82rem; border-radius: 10px;
+  border: 1px solid var(--border-strong); background: var(--bg-ice); color: var(--navy);
+  font-size: 0.77rem; font-weight: 700; transition: all 0.2s; text-align: center;
+}
+.btn-card-detail:hover { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
+.btn-card-code {
+  display: inline-flex; align-items: center; gap: 0.38rem;
+  padding: 0.56rem 0.88rem; border-radius: 10px;
+  background: var(--navy); color: #ffffff; font-size: 0.77rem; font-weight: 700;
+  text-decoration: none; transition: background 0.2s;
+}
+.btn-card-code:hover { background: var(--blue); }
 
 /* SKILLS */
-#skills{background:var(--bg1)}
-.sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.25rem}
-.skc{padding:1.8rem}
-.skh{display:flex;align-items:center;gap:.85rem;margin-bottom:1.3rem}
-.ski{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(41,121,255,.2),rgba(0,229,255,.1));border:1px solid rgba(0,229,255,.18);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
-.skc h3{font-family:var(--h);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#fff}
-.tgs{display:flex;flex-wrap:wrap;gap:.4rem}
-.tg{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.7);font-family:var(--b);font-size:.67rem;padding:.22rem .7rem;border-radius:4px;transition:all .2s}
-.tg:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
-.tg.b{background:rgba(41,121,255,.12);border-color:rgba(41,121,255,.25);color:#82b1ff}
-.tg.t{background:rgba(29,233,182,.08);border-color:rgba(29,233,182,.2);color:#64ffda}
-.tg.p{background:rgba(155,114,255,.1);border-color:rgba(155,114,255,.25);color:#c4a8ff}
-.tg.o{background:rgba(255,165,0,.08);border-color:rgba(255,165,0,.2);color:#ffc966}
-.prow{margin-top:3.5rem}
+.skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.skill-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(18, 33, 66, 0.1);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.24s, box-shadow 0.24s, border-color 0.24s;
+}
+.skill-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--blue-ring); }
+.skill-card-head { display: flex; align-items: center; gap: 0.72rem; margin-bottom: 0.95rem; }
+.skill-ico {
+  width: 38px; height: 38px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+}
+.skill-card h3 { font-family: var(--f-disp); font-size: 0.98rem; font-weight: 800; color: var(--navy); }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 0.38rem; }
+.stag {
+  font-family: var(--f-mono); font-size: 0.7rem; font-weight: 600;
+  padding: 0.26rem 0.62rem; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface-soft); color: var(--ink-2);
+}
+.stag.core-b { background: var(--blue-soft); border-color: rgba(37, 99, 235, 0.2); color: var(--blue-dark); }
+.stag.core-t { background: var(--teal-soft); border-color: rgba(13, 148, 136, 0.22); color: #0f766e; }
+.stag.core-v { background: var(--violet-soft); border-color: rgba(124, 58, 237, 0.2); color: var(--violet); }
+.stag.core-a { background: var(--amber-soft); border-color: rgba(217, 119, 6, 0.22); color: #92400e; }
 
-/* CERTIFICATES */
-.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
-.cert-card{padding:2rem;display:flex;flex-direction:column}
-.cert-top{display:flex;align-items:center;gap:.75rem;margin-bottom:1.4rem}
-.cert-badge{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800;color:#06281f;flex-shrink:0;box-shadow:0 0 18px rgba(29,233,182,.35)}
-.cert-org{font-family:var(--b);font-size:.66rem;letter-spacing:2.5px;color:var(--muted);text-transform:uppercase}
-.cert-title{font-family:var(--h);font-size:1.05rem;font-weight:800;color:#fff;margin-bottom:.75rem;line-height:1.3}
-.cert-desc{color:rgba(176,196,222,.55);font-size:.82rem;line-height:1.85;flex-grow:1}
-.cert-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.06);font-family:var(--b);font-size:.72rem;font-weight:700;letter-spacing:.4px;color:var(--teal);text-decoration:none;transition:gap .2s}
-.cert-link:hover{gap:.65rem;color:var(--cyan)}
-.pt{font-family:var(--h);font-weight:700;font-size:1rem;color:#fff;margin-bottom:1.75rem}
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 3.5rem}
-.ph2{display:flex;justify-content:flex-start;margin-bottom:.45rem}
-.pn{font-size:.82rem;font-weight:600;color:var(--white)}
-.pbar{height:4px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden}
-.pfill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:scaleX(0);transform-origin:left;animation:grow 1.5s cubic-bezier(.4,0,.2,1) forwards}
-@keyframes grow{to{transform:scaleX(1)}}
+/* EDUCATION & CREDENTIALS — NAVY SPOTLIGHT + MINT CARD */
+.edu-cred-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.5rem; align-items: stretch; }
+.edu-box {
+  background: linear-gradient(140deg, var(--navy) 0%, #1a3160 100%);
+  color: #e2e8f0;
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+.edu-box::after {
+  content: '';
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  right: -60px;
+  bottom: -80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.24), transparent 70%);
+  pointer-events: none;
+}
+.edu-top { display: flex; align-items: flex-start; gap: 1.15rem; margin-bottom: 1.2rem; }
+.edu-emblem {
+  width: 54px; height: 54px; border-radius: 14px;
+  background: linear-gradient(135deg, #38bdf8, #0d9488);
+  color: #ffffff; display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 10px 24px -6px rgba(56, 189, 248, 0.45);
+}
+.edu-box h3 { font-family: var(--f-disp); font-size: 1.32rem; font-weight: 800; color: #ffffff; }
+.edu-uni { font-weight: 700; color: #7dd3fc; font-size: 0.94rem; margin-top: 0.2rem; }
+.edu-meta { font-family: var(--f-mono); font-size: 0.74rem; color: #94a3b8; margin-top: 0.25rem; }
+.edu-summary { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 1.15rem; }
+.edu-tag {
+  font-family: var(--f-mono); font-size: 0.7rem; font-weight: 600;
+  padding: 0.26rem 0.62rem; border-radius: 7px;
+  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16); color: #f8fafc;
+}
 
-/* EXPERIENCE */
-#experience{background:var(--bg)}
-.tl{position:relative;padding-left:2rem}
-.tl-line{position:absolute;left:0;top:8px;bottom:0;width:2px;background:linear-gradient(to bottom,var(--cyan),var(--blue),rgba(41,121,255,.1))}
-.tl-item{position:relative;margin-bottom:3rem}
-.tl-dot{position:absolute;left:-2.45rem;top:5px;width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--blue));box-shadow:0 0 16px rgba(0,229,255,.65)}
-.tlc{padding:1.75rem 2rem}
-.tltop{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:.75rem;margin-bottom:.25rem}
-.tlco{font-family:var(--h);font-size:1.1rem;font-weight:800;color:#fff}
-.tlb{font-family:var(--b);font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;background:rgba(0,229,255,.09);border:1px solid rgba(0,229,255,.18);color:var(--cyan);padding:.25rem .8rem;border-radius:100px}
-.tlr{color:var(--cyan);font-weight:700;font-size:.87rem;margin-bottom:.2rem}
-.tld{font-family:var(--b);font-size:.7rem;color:var(--muted);margin-bottom:.85rem}
-.tldesc{color:rgba(176,196,222,.6);font-size:.84rem;margin-bottom:.85rem;line-height:1.8}
-.tll{list-style:none;display:flex;flex-direction:column;gap:.45rem}
-.tll li{color:rgba(176,196,222,.62);font-size:.82rem;padding-left:1.3rem;position:relative;line-height:1.75}
-.tll li::before{content:'▸';position:absolute;left:0;color:var(--cyan);font-size:.75rem}
-.tll li strong{color:#c8d8f0}
-.tltags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.cred-box {
+  background: linear-gradient(180deg, #effbf8 0%, #f5f9ff 100%);
+  border: 1px solid rgba(13, 148, 136, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+.cred-stack { display: flex; flex-direction: column; gap: 1rem; }
+.cred-item {
+  border: 1px solid rgba(18, 33, 66, 0.1);
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 1.2rem;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.2s, border-color 0.2s;
+}
+.cred-item:hover { transform: translateY(-2px); border-color: var(--teal); }
+.cred-issuer {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-family: var(--f-mono); font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.35rem;
+}
+.cred-item h4 { font-family: var(--f-disp); font-size: 1.04rem; font-weight: 800; color: var(--navy); margin-bottom: 0.32rem; }
+.cred-item p { font-size: 0.82rem; color: var(--muted); }
 
-/* PROJECTS */
-#projects{background:var(--bg2)}
-.pj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
-.pjc{padding:2rem;display:flex;flex-direction:column}
-.pjtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.4rem}
-.pjn{font-family:var(--b);font-size:.63rem;color:var(--muted)}
-.pjtype{font-family:var(--b);font-size:.59rem;letter-spacing:1.5px;text-transform:uppercase;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.15);color:var(--cyan);padding:.22rem .7rem;border-radius:100px}
-.pjtype.p{background:rgba(155,114,255,.08);border-color:rgba(155,114,255,.2);color:#c4a8ff}
-.pjtype.o{background:rgba(255,165,0,.07);border-color:rgba(255,165,0,.18);color:#ffc966}
-.pjtype.g{background:rgba(29,233,182,.07);border-color:rgba(29,233,182,.18);color:#64ffda}
-.pjc h3{font-family:var(--h);font-size:1.05rem;font-weight:800;color:#fff;margin-bottom:.75rem;line-height:1.3}
-.pjc p{color:rgba(176,196,222,.5);font-size:.82rem;line-height:1.85}
-.pjhl{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.04);list-style:none;display:flex;flex-direction:column;gap:.4rem}
-.pjhl li{color:rgba(176,196,222,.5);font-size:.78rem;padding-left:1.1rem;position:relative;line-height:1.8}
-.pjhl li::before{content:'◆';position:absolute;left:0;color:var(--cyan);font-size:.4rem;top:.48rem}
-.pjhl li strong{color:rgba(176,196,222,.8)}
-.pjtools{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.2rem}
-.dt{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.55);font-family:var(--b);font-size:.63rem;padding:.2rem .65rem;border-radius:4px}
-.dt.b{background:rgba(41,121,255,.12);border-color:rgba(41,121,255,.23);color:#82b1ff}
-.dt.t{background:rgba(29,233,182,.08);border-color:rgba(29,233,182,.2);color:#64ffda}
-.dt.p{background:rgba(155,114,255,.1);border-color:rgba(155,114,255,.22);color:#c4a8ff}
-.pj-actions{display:flex;gap:.55rem;margin-top:auto;padding-top:1.4rem}
-.pja{display:inline-flex;align-items:center;gap:.35rem;padding:.42rem .9rem;border-radius:5px;font-family:var(--b);font-size:.67rem;font-weight:700;letter-spacing:.4px;text-decoration:none;transition:all .2s;cursor:pointer;border:none}
-.pja-code{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.14);color:rgba(255,255,255,.6)}
-.pja-code:hover{border-color:rgba(255,255,255,.4);color:#fff;background:rgba(255,255,255,.1)}
-.pj-metrics{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
-.metric-chip{display:inline-flex;align-items:center;gap:.3rem;background:rgba(29,233,182,.07);border:1px solid rgba(29,233,182,.2);color:#64ffda;font-family:var(--b);font-size:.65rem;padding:.22rem .75rem;border-radius:100px;font-weight:700}
-.metric-chip::before{content:'📊';font-size:.6rem}
+/* RESUME VAULT & CONTACT */
+.cv-vault-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-bottom: 2.75rem; }
+.cv-card {
+  background: #ffffff; border: 1px solid rgba(37, 99, 235, 0.14);
+  border-radius: var(--radius-md); padding: 1.38rem;
+  box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 0.68rem;
+  transition: transform 0.24s, border-color 0.24s, box-shadow 0.24s;
+}
+.cv-card:hover { transform: translateY(-4px); border-color: var(--blue); box-shadow: var(--shadow-md); }
+.cv-card-top { display: flex; align-items: center; justify-content: space-between; }
+.cv-file-tag {
+  font-family: var(--f-mono); font-size: 0.69rem; font-weight: 700;
+  color: var(--blue-dark); background: var(--blue-soft); padding: 0.24rem 0.58rem; border-radius: 6px;
+}
+.cv-card h4 { font-family: var(--f-disp); font-size: 1.05rem; font-weight: 800; color: var(--navy); }
+.cv-card p { font-size: 0.82rem; color: var(--muted); flex-grow: 1; }
+.cv-card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding-top: 0.45rem; }
+.btn-cv-sm {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+  padding: 0.52rem 0.7rem; border-radius: 9px;
+  font-size: 0.76rem; font-weight: 700; text-decoration: none;
+  border: 1px solid var(--border-strong); background: var(--bg-ice); color: var(--navy); transition: all 0.2s;
+}
+.btn-cv-sm:hover { border-color: var(--blue); color: var(--blue); }
+.btn-cv-sm.solid { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+.btn-cv-sm.solid:hover { background: var(--blue); border-color: var(--blue); color: #ffffff; }
 
-/* EDUCATION */
-#education{background:var(--bg1)}
-.edu-card{padding:2.5rem;display:flex;gap:2.5rem;align-items:flex-start;max-width:780px}
-.edu-ico{width:58px;height:58px;border-radius:14px;flex-shrink:0;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 0 25px rgba(41,121,255,.4)}
-.edu-deg{font-family:var(--h);font-size:1.1rem;font-weight:800;color:#fff}
-.edu-sch{background:linear-gradient(90deg,var(--cyan),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;font-size:.88rem;margin-bottom:.3rem}
-.edu-meta{font-family:var(--b);font-size:.7rem;color:var(--muted)}
-.edu-txt{color:rgba(176,196,222,.6);font-size:.83rem;margin-top:.85rem;line-height:1.8}
-.edu-txt strong{color:var(--text)}
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+.ct-list { display: flex; flex-direction: column; gap: 0.72rem; }
+.ct-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.92rem 1.15rem; background: #ffffff;
+  border: 1px solid var(--border); border-radius: 14px;
+  text-decoration: none; box-shadow: var(--shadow-xs); transition: all 0.2s;
+}
+.ct-row:hover { border-color: var(--blue); transform: translateX(4px); box-shadow: var(--shadow-sm); }
+.ct-left { display: flex; align-items: center; gap: 0.9rem; min-width: 0; }
+.ct-ico {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--blue-soft); color: var(--blue);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.05rem;
+}
+.ct-lbl {
+  font-family: var(--f-mono); font-size: 0.66rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+}
+.ct-val { font-weight: 700; font-size: 0.89rem; color: var(--navy); word-break: break-word; }
+.copy-btn {
+  border: 1px solid var(--border-strong); background: var(--bg-ice); color: var(--navy);
+  font-family: var(--f-mono); font-size: 0.7rem; font-weight: 700;
+  padding: 0.36rem 0.7rem; border-radius: 8px; flex-shrink: 0; transition: all 0.2s;
+}
+.copy-btn:hover { background: var(--navy); color: #ffffff; border-color: var(--navy); }
 
-/* CONTACT */
-#contact{background:var(--bg)}
-.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
-.ct-h2{font-family:var(--h);font-size:2.4rem;font-weight:800;letter-spacing:-1.5px;color:#fff;margin-bottom:1rem;line-height:1.1}
-.ct-h2 .g{background:linear-gradient(135deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.ct-p{color:rgba(176,196,222,.6);font-size:.9rem;line-height:1.85;margin-bottom:2rem}
-.ct-cards{display:flex;flex-direction:column;gap:.85rem}
-.ctc{display:flex;align-items:center;gap:1.1rem;padding:1rem 1.3rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:10px;text-decoration:none;color:var(--text);transition:all .25s;backdrop-filter:blur(10px)}
-.ctc:hover{border-color:rgba(255,255,255,.25);transform:translateX(6px);box-shadow:0 8px 28px rgba(0,0,0,.35)}
-.ctico{width:40px;height:40px;border-radius:9px;background:linear-gradient(135deg,rgba(41,121,255,.2),rgba(0,229,255,.1));border:1px solid rgba(0,229,255,.18);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
-.ctl{font-family:var(--b);font-size:.63rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-.ctv{font-weight:700;font-size:.85rem;color:#fff}
-.code-card{background:rgba(3,6,15,.9);border:1px solid rgba(0,229,255,.1);border-radius:14px;overflow:hidden;backdrop-filter:blur(20px);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 40px rgba(41,121,255,.08)}
-.ccbar{background:rgba(6,12,26,.95);padding:.85rem 1.3rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid rgba(0,229,255,.07)}
-.dot{width:10px;height:10px;border-radius:50%}
-.dr{background:#ff5f57}.dy{background:#febc2e}.dg{background:#28c840}
-.cff{margin-left:auto;font-family:var(--b);font-size:.67rem;color:rgba(0,229,255,.28)}
-.ccbody{padding:1.75rem;font-family:var(--b);font-size:.77rem;line-height:2.2}
-.ck{color:#60a5fa}.cs{color:#67e8f9}.cv{color:#6ee7b7}.cb{color:rgba(255,255,255,.22)}.cn{color:#fbbf24}.cm{color:#2d4a6a}
+/* NAVY PROFILE INSPECTOR CARD (CONTRAST ANCHOR) */
+.json-card {
+  background: var(--navy);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.json-bar {
+  background: rgba(15, 23, 42, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 0.82rem 1.2rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+}
+.win-dots { display: flex; gap: 6px; }
+.win-dots span { width: 9px; height: 9px; border-radius: 50%; }
+.win-dots span:nth-child(1) { background: #f87171; }
+.win-dots span:nth-child(2) { background: #fbbf24; }
+.win-dots span:nth-child(3) { background: #34d399; }
+.json-file { font-family: var(--f-mono); font-size: 0.73rem; font-weight: 700; color: #94a3b8; }
+.json-copy-btn {
+  border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc; font-family: var(--f-mono); font-size: 0.7rem; font-weight: 700;
+  padding: 0.34rem 0.68rem; border-radius: 8px; transition: all 0.2s;
+}
+.json-copy-btn:hover { background: var(--blue); border-color: var(--blue); }
+.json-body {
+  padding: 1.4rem 1.5rem;
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  line-height: 1.88;
+  overflow-x: auto;
+  color: #cbd5e1;
+}
+.jk { color: #7dd3fc; font-weight: 600; }
+.js { color: #5eead4; }
+.jn { color: #fbbf24; font-weight: 700; }
+.jc { color: #64748b; }
 
-/* PDF MODAL */
-.pdf-modal{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);align-items:center;justify-content:center}
-.pdf-modal.open{display:flex}
-.pdf-inner{background:var(--bg1);border:1px solid rgba(0,229,255,.2);border-radius:16px;width:90vw;max-width:900px;height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.8)}
-.pdf-bar{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(6,12,26,.9)}
-.pdf-title{font-family:var(--b);font-size:.75rem;color:var(--cyan);letter-spacing:1px}
-.pdf-close{background:rgba(255,80,80,.12);border:1px solid rgba(255,80,80,.3);color:#ff6b6b;padding:.35rem .9rem;border-radius:6px;font-family:var(--b);font-size:.7rem;cursor:pointer;transition:all .2s}
-.pdf-close:hover{background:rgba(255,80,80,.25)}
-.pdf-frame{flex:1;border:none;width:100%;background:#fff}
-.pdf-dl{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .9rem;background:rgba(29,233,182,.1);border:1px solid rgba(29,233,182,.3);color:var(--teal);border-radius:6px;font-family:var(--b);font-size:.7rem;text-decoration:none;transition:all .2s}
-.pdf-dl:hover{background:rgba(29,233,182,.2)}
+/* NAVY FOOTER */
+footer {
+  background: var(--navy);
+  color: #cbd5e1;
+  padding: 2rem 0;
+  position: relative;
+  z-index: 1;
+}
+.foot-inner {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 0.82rem;
+}
+.foot-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.foot-links a { text-decoration: none; font-weight: 600; color: #e2e8f0; transition: color 0.2s; }
+.foot-links a:hover { color: #7dd3fc; }
 
-/* FOOTER */
-footer{position:relative;z-index:1;background:rgba(3,6,15,.95);border-top:1px solid rgba(255,255,255,.07);padding:2rem 4rem;display:flex;align-items:center;justify-content:space-between;color:rgba(255,255,255,.3);font-size:.72rem;font-family:var(--b)}
-.flogo{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;font-size:.9rem}
-footer a{color:var(--cyan);text-decoration:none}
+/* MODALS */
+.modal-backdrop {
+  display: none; position: fixed; inset: 0; z-index: 500;
+  background: rgba(15, 23, 42, 0.52); backdrop-filter: blur(8px);
+  align-items: center; justify-content: center; padding: 1rem;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 22px; width: 100%; max-width: 960px; max-height: 92vh;
+  display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: 0 30px 90px rgba(15, 23, 42, 0.28);
+  animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes modalPop { from { opacity: 0; transform: scale(0.96) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.modal-bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+  padding: 1rem 1.35rem; border-bottom: 1px solid var(--border); background: var(--bg-ice);
+}
+.modal-title { font-family: var(--f-disp); font-weight: 800; font-size: 1.05rem; color: var(--navy); }
+.modal-close {
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+  border-radius: 9px; padding: 0.42rem 0.85rem; font-size: 0.78rem; font-weight: 700;
+}
+.modal-close:hover { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+.cv-modal-tabs {
+  display: flex; flex-wrap: wrap; gap: 0.45rem;
+  padding: 0.85rem 1.35rem; border-bottom: 1px solid var(--border); background: var(--surface);
+}
+.cv-tab {
+  border: 1px solid var(--border-strong); background: var(--bg-ice); color: var(--ink-2);
+  padding: 0.45rem 0.9rem; border-radius: 10px; font-size: 0.78rem; font-weight: 700;
+}
+.cv-tab.active { background: var(--blue); color: #ffffff; border-color: var(--blue); }
+.cv-frame { width: 100%; height: 62vh; border: none; background: var(--surface-soft); }
+.cv-sheet-wrap { padding: 1.5rem 1.75rem; overflow-y: auto; max-height: 66vh; background: var(--surface); }
+.cv-sheet-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem;
+  padding-bottom: 1rem; border-bottom: 2px solid var(--blue); margin-bottom: 1.15rem;
+}
+.cv-sheet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; }
+.cv-sheet-sec { background: var(--bg-ice); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem; }
+.cv-sheet-sec h5 {
+  font-family: var(--f-mono); font-size: 0.72rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); margin-bottom: 0.6rem;
+}
+.cv-sheet-sec ul { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.83rem; color: var(--ink-2); }
+.cv-sheet-sec li strong { color: var(--navy); }
+.proj-modal-body { padding: 1.6rem; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+.proj-modal-img { border-radius: 14px; border: 1px solid var(--border); overflow: hidden; background: var(--bg-ice); }
+.arch-steps { display: flex; flex-direction: column; gap: 0.65rem; margin: 1rem 0; }
+.arch-step {
+  display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.75rem 0.9rem;
+  border-radius: 11px; background: var(--bg-ice); border: 1px solid var(--border); font-size: 0.84rem;
+}
+.arch-idx {
+  font-family: var(--f-mono); font-size: 0.72rem; font-weight: 800; color: #ffffff; background: var(--blue);
+  width: 24px; height: 24px; border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
 
-/* REVEAL */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
-.rv.on{opacity:1;transform:translateY(0)}
+.toast {
+  position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 900;
+  background: var(--navy); color: #ffffff; font-size: 0.84rem; font-weight: 600;
+  padding: 0.72rem 1.15rem; border-radius: 12px; box-shadow: var(--shadow-lg);
+  opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.25s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
 
-/* GH SVG inline */
-.gh-svg{width:12px;height:12px;fill:currentColor;flex-shrink:0}
+/* MULTI-DIRECTIONAL SCROLL REVEAL CHOREOGRAPHY */
+.rv {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--stagger, 0) * 70ms);
+}
+.rv[data-anim="left"] { transform: translateX(-28px); }
+.rv[data-anim="right"] { transform: translateX(28px); }
+.rv[data-anim="scale"] { transform: scale(0.94) translateY(14px); }
+.rv.on { opacity: 1; transform: translate(0, 0) scale(1); }
 
-@media(max-width:768px){
-  nav{padding:.9rem 1.5rem}
-  .nav-links,.hire-btn{display:none}
-  #hero,.wrap,.banner,footer{padding-left:1.5rem;padding-right:1.5rem}
-  .hero-name{letter-spacing:-2px}
-  .stats{flex-wrap:wrap;width:100%}
-  .stat{flex:1;min-width:80px;border-right:none;border-bottom:1px solid rgba(0,229,255,.07)}
-  .pgrid{grid-template-columns:1fr}
-  .ct-grid{grid-template-columns:1fr;gap:2.5rem}
-  .edu-card{flex-direction:column}
-  .banner{flex-direction:column;gap:1rem}
-  .pdf-inner{width:98vw;height:95vh}
+@media (prefers-reduced-motion: reduce) {
+  .rv, .hero-anim { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
+  .portrait-ring-wrap, .portrait-halo, .float-chip, .scroll-cue a { animation: none !important; }
+}
+
+/* RESPONSIVE BREAKPOINTS */
+@media (max-width: 1080px) {
+  #hero { min-height: auto; padding: 6rem 0 3.25rem; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2.15rem; }
+  .hero-portrait-col { order: -1; }
+  .pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .exp-card { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .exp-meta { border-right: none; border-bottom: 1px solid var(--border); padding-right: 0; padding-bottom: 1.1rem; }
+  .edu-cred-grid, .contact-grid, .proj-modal-body, .cv-sheet-grid { grid-template-columns: minmax(0, 1fr); }
+  .cv-vault-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+  .nav-links, .nav-actions { display: none; }
+  .menu-toggle { display: inline-flex; }
+}
+
+@media (max-width: 640px) {
+  .wrap, .hero-wrap { padding: 0 1rem; }
+  .site-nav { padding: 0.6rem 0.75rem; }
+  .nav-inner { padding: 0.45rem 0.55rem 0.45rem 0.95rem; }
+  #hero { padding: 5.5rem 0 2.75rem; }
+  .sec-pad { padding: 3.5rem 0; }
+  .status-pill { font-size: 0.64rem; padding: 0.34rem 0.72rem; }
+  .hero-eyebrow { font-size: 0.67rem; letter-spacing: 0.08em; }
+  .hero-title { font-size: clamp(1.85rem, 8vw, 2.4rem); line-height: 1.08; overflow-wrap: break-word; }
+  .portrait-stage { padding: 1.2rem; }
+  .portrait-ring-wrap { width: 185px; height: 185px; }
+  .float-chip { position: static; margin-top: 0.45rem; }
+  .portrait-badges-mob { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-top: 0.75rem; }
+  .hero-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pillars-grid, .projects-grid, .skills-grid, .cv-vault-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-ctas { flex-direction: column; align-items: stretch; }
+  .btn-primary, .btn-secondary { justify-content: center; width: 100%; }
+  .timeline-shell { padding-left: 1.45rem; }
+  .timeline-track { left: 5px; }
+  .exp-node-dot { left: -1.45rem; width: 15px; height: 15px; border-width: 3px; }
+  .exp-card, .edu-box, .cred-box, .pillar-card { padding: 1.25rem; }
+  .proj-actions { grid-template-columns: 1fr; }
+  .btn-card-code { justify-content: center; }
+  .json-body { padding: 1.1rem; font-size: 0.72rem; white-space: pre-wrap; word-break: break-word; }
 }
 </style>
 </head>
 <body>
-<canvas id="bg"></canvas>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- PDF MODAL -->
-<div class="pdf-modal" id="pdfModal">
-  <div class="pdf-inner">
-    <div class="pdf-bar">
-      <span class="pdf-title">📄 RESUME / CV — IMAD UD DIN</span>
-      <div style="display:flex;gap:.6rem;align-items:center">
-        <a href="https://raw.githubusercontent.com/imaduddin005/portfolio/main/resume.pdf" download class="pdf-dl">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download
-        </a>
-        <button class="pdf-close" onclick="document.getElementById('pdfModal').classList.remove('open')">✕ Close</button>
-      </div>
+<!-- NAVIGATION -->
+<header class="site-nav" id="siteNav">
+  <nav class="nav-inner" aria-label="Primary Navigation">
+    <a href="#hero" class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      Imad Ud Din
+    </a>
+    <ul class="nav-links">
+      <li><a href="#disciplines">Disciplines</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button type="button" class="nav-cv-btn" onclick="openCVModal('genai')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        3 CVs
+      </button>
+      <a href="#contact" class="nav-hire-btn">Hire Me →</a>
     </div>
-    <iframe id="pdfFrame" class="pdf-frame" src=""></iframe>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle Menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#disciplines" onclick="closeMobileMenu()">Three Disciplines</a>
+  <a href="#experience" onclick="closeMobileMenu()">Work Experience</a>
+  <a href="#projects" onclick="closeMobileMenu()">Selected Projects (12)</a>
+  <a href="#skills" onclick="closeMobileMenu()">Technical Skills</a>
+  <a href="#education" onclick="closeMobileMenu()">Education &amp; Credentials</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact &amp; CVs</a>
+  <div class="mobile-menu-actions">
+    <button type="button" class="btn-cv-sm" onclick="closeMobileMenu(); openCVModal('genai')">View 3 CVs</button>
+    <a href="#contact" class="btn-cv-sm solid" onclick="closeMobileMenu()">Hire Imad</a>
   </div>
 </div>
 
-<!-- NAV -->
-<nav>
-  <div class="logo">Imad Ud Din</div>
-  <ul class="nav-links">
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#certificates">Certificates</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <a href="https://github.com/imaduddin005" target="_blank" class="hire-btn">● Open to Work</a>
-</nav>
-
-<!-- HERO -->
+<!-- HERO SECTION (FULL 100VH WITH PORTRAIT) -->
 <section id="hero">
-  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+  <div class="hero-grid-pattern" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-1" id="orb1" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-2" id="orb2" aria-hidden="true"></div>
+
   <div class="hero-wrap">
-    <div class="badge"><div class="live"></div>AI Engineer · Pakistan 🇵🇰</div>
-    <h1 class="hero-name">IMAD<br><span>UD DIN</span></h1>
-    <div class="title-row">
-      <div class="role-tag" id="rtype">AI Engineer</div>
-      <div class="role-sep"></div>
-      <div class="role-sub">Generative AI · Agentic AI · Deep Learning · ML</div>
-    </div>
-    <p class="hero-p">
-      AI Engineer specializing in <strong>Generative AI, Agentic AI, and RAG-based systems</strong>.
-      I design and build <strong>multi-agent pipelines, chatbots, and knowledge assistants</strong> using
-      <strong>LangChain</strong>, <strong>LangGraph</strong>, <strong>CrewAI</strong>, <strong>AutoGen</strong>, and <strong>MCP</strong> —
-      grounding LLM responses in real retrieved data, enabling autonomous tool use, and reducing hallucinations through careful prompt engineering.
-      Backed by a strong <strong>Deep Learning</strong> foundation — CNNs, RNNs, transfer learning, and model optimization —
-      applied to production-grade systems across NLP, computer vision, and medical imaging.
-    </p>
-    <div class="hero-links">
-      <a href="https://github.com/imaduddin005" target="_blank" class="hl hl-gh">
-        <svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        GitHub
-      </a>
-      <a href="https://www.linkedin.com/in/imad-u-2463a6318" target="_blank" class="hl hl-li">
-        <svg class="gh-svg" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        LinkedIn
-      </a>
-      <a href="#" class="hl hl-cv" onclick="openPDF(event)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        Resume / CV
-      </a>
-    </div>
-    <div class="hero-btns">
-      <a href="#projects" class="btn btn-g">Explore My Work →</a>
-      <a href="#contact" class="btn btn-o">Hire Me</a>
-    </div>
-    <div class="stats">
-      <div class="stat"><span class="sn">3</span><span class="sl">Internships</span></div>
-      <div class="stat"><span class="sn">12+</span><span class="sl">Projects</span></div>
-      <div class="stat"><span class="sn">1+</span><span class="sl">Yrs Exp.</span></div>
-      <div class="stat"><span class="sn">15+</span><span class="sl">Tools</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- BANNER -->
-<div class="banner">
-  <div class="ban-icon">⚡</div>
-  <div>
-    <div class="ban-label">Who I Am</div>
-    <p class="ban-text">
-      I'm an <strong>AI Engineer</strong> from Islamabad, Pakistan — focused on <strong>Generative AI, Agentic AI, Deep Learning, Machine Learning &amp; Data Engineering</strong>.
-      Interned at a <strong>US company (remote)</strong>, a <strong>private Islamabad tech firm</strong>, and the <strong>Ministry of IT &amp; Telecom</strong>.
-      Graduating <strong>July 2026</strong> — building intelligent, autonomous AI systems at scale.
-    </p>
-  </div>
-</div>
-
-<!-- SKILLS -->
-<section id="skills" class="sec secpad">
-  <div class="wrap">
-    <div class="ey rv">Technical Expertise</div>
-    <h2 class="sh rv">Skills &amp; Stack</h2>
-    <p class="ss rv">A comprehensive AI &amp; data toolkit built through internships, projects, and relentless self‑learning.</p>
-    <div class="sk-grid">
-
-      <div class="gc skc rv">
-        <div class="skh"><div class="ski">🐍</div><h3>Languages &amp; Frameworks</h3></div>
-        <div class="tgs">
-          <span class="tg b">Python</span><span class="tg b">R</span><span class="tg b">PHP</span>
-          <span class="tg">Flask</span><span class="tg">FastAPI</span>
-          <span class="tg">HTML/CSS</span>
-        </div>
-      </div>
-
-      <div class="gc skc rv">
-        <div class="skh"><div class="ski">🧠</div><h3>Deep Learning</h3></div>
-        <div class="tgs">
-          <span class="tg b">PyTorch</span><span class="tg b">TensorFlow</span><span class="tg b">Keras</span>
-          <span class="tg b">CNNs</span><span class="tg b">RNNs / LSTM</span><span class="tg b">GRU</span>
-          <span class="tg b">Transformers</span><span class="tg b">YoloV9</span><span class="tg b">VGG19</span>
-        </div>
-      </div>
-
-      <div class="gc skc rv">
-        <div class="skh"><div class="ski">🤖</div><h3>Generative AI &amp; Agents</h3></div>
-        <div class="tgs">
-          <span class="tg t">LangChain</span><span class="tg t">LangGraph</span><span class="tg t">MCP</span>
-          <span class="tg t">RAG</span><span class="tg t">LLMs</span><span class="tg t">Prompt Eng.</span>
-          <span class="tg t">Vector DBs</span><span class="tg t">Agentic AI</span>
-          <span class="tg t">OpenAI Agents SDK</span><span class="tg t">Pydantic AI</span>
-        </div>
-      </div>
-
-      <div class="gc skc rv">
-        <div class="skh"><div class="ski">⚙️</div><h3>ML Techniques</h3></div>
-        <div class="tgs">
-          <span class="tg">Supervised Learning</span><span class="tg">Unsupervised Learning</span>
-          <span class="tg">Hyperparameter Tuning</span><span class="tg">Transfer Learning</span>
-          <span class="tg">Ensemble Methods</span><span class="tg">PCA</span>
-          <span class="tg">Scikit-learn</span><span class="tg">Pandas</span><span class="tg">NumPy</span>
-        </div>
-      </div>
-
-      <div class="gc skc rv">
-        <div class="skh"><div class="ski">🗄️</div><h3>Databases &amp; SQL</h3></div>
-        <div class="tgs">
-          <span class="tg p">MySQL</span><span class="tg p">PostgreSQL</span>
-          <span class="tg p">SQL Queries</span><span class="tg p">Database Design</span>
-          <span class="tg p">Schema Management</span><span class="tg p">CRUD Operations</span>
-        </div>
-      </div>
-
-      <div class="gc skc rv">
-        <div class="skh"><div class="ski">🔧</div><h3>Data Engineering</h3></div>
-        <div class="tgs">
-          <span class="tg o">Data Preprocessing</span><span class="tg o">EDA</span>
-          <span class="tg o">Data Cleaning</span><span class="tg o">Data Transformation</span>
-          <span class="tg o">Feature Engineering</span><span class="tg o">ETL/ELT Pipelines</span>
-          <span class="tg o">Data Augmentation</span><span class="tg o">Matplotlib</span>
-        </div>
-      </div>
-
-    </div>
-    <div class="prow rv">
-      <div class="pt">Core Proficiency</div>
-      <div class="pgrid">
-        <div><div class="ph2"><span class="pn">Python &amp; ML Libraries</span></div><div class="pbar"><div class="pfill" style="width:90%;animation-delay:.1s"></div></div></div>
-        <div><div class="ph2"><span class="pn">Deep Learning (CNNs / RNNs)</span></div><div class="pbar"><div class="pfill" style="width:85%;animation-delay:.2s"></div></div></div>
-        <div><div class="ph2"><span class="pn">LangChain &amp; RAG Pipelines</span></div><div class="pbar"><div class="pfill" style="width:80%;animation-delay:.3s"></div></div></div>
-        <div><div class="ph2"><span class="pn">Agentic AI &amp; MCP</span></div><div class="pbar"><div class="pfill" style="width:75%;animation-delay:.4s"></div></div></div>
-        <div><div class="ph2"><span class="pn">Computer Vision (YOLO / OpenCV)</span></div><div class="pbar"><div class="pfill" style="width:82%;animation-delay:.5s"></div></div></div>
-        <div><div class="ph2"><span class="pn">Data Analysis &amp; EDA</span></div><div class="pbar"><div class="pfill" style="width:88%;animation-delay:.6s"></div></div></div>
-        <div><div class="ph2"><span class="pn">MySQL / PostgreSQL</span></div><div class="pbar"><div class="pfill" style="width:78%;animation-delay:.7s"></div></div></div>
-        <div><div class="ph2"><span class="pn">ETL / Data Pipelines</span></div><div class="pbar"><div class="pfill" style="width:80%;animation-delay:.8s"></div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CERTIFICATES -->
-<section id="certificates" class="sec secpad" style="background:var(--bg)">
-  <div class="wrap">
-    <div class="ey rv">Verified Credentials</div>
-    <h2 class="sh rv">Certificates</h2>
-    <p class="ss rv">Credentials earned from Anthropic, reflecting hands-on fluency with Claude and agentic AI tooling.</p>
-    <div class="cert-grid">
-
-      <div class="gc cert-card rv">
-        <div class="cert-top">
-          <div class="cert-badge">✓</div>
-          <span class="cert-org">ANTHROPIC</span>
-        </div>
-        <h3 class="cert-title">Claude Code 101</h3>
-        <p class="cert-desc">Certificate of completion covering Claude Code — Anthropic's agentic coding tool for delegating development tasks via the command line and IDE integrations.</p>
-        <a href="https://raw.githubusercontent.com/imaduddin005/portfolio/main/antropic_certificate.PNG" target="_blank" class="cert-link">View Certificate →</a>
-      </div>
-
-      <div class="gc cert-card rv">
-        <div class="cert-top">
-          <div class="cert-badge">✓</div>
-          <span class="cert-org">ANTHROPIC</span>
-        </div>
-        <h3 class="cert-title">AI Fluency: Framework &amp; Foundations</h3>
-        <p class="cert-desc">Certificate of completion on AI fluency foundations — developed in partnership with University College Cork, Ringling College of Art + Design, and the Higher Education Authority.</p>
-        <a href="https://raw.githubusercontent.com/imaduddin005/portfolio/main/certitcate.PNG" target="_blank" class="cert-link">View Certificate →</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience" class="sec secpad">
-  <div class="wrap">
-    <div class="ey rv">Work History</div>
-    <h2 class="sh rv">Experience</h2>
-    <p class="ss rv">3 internships across government, private tech &amp; international remote — building real AI systems.</p>
-    <div class="tl">
-      <div class="tl-line"></div>
-      <div class="tl-item rv">
-        <div class="tl-dot"></div>
-        <div class="gc tlc">
-          <div class="tltop"><div class="tlco">ATS — United States</div><div class="tlb">Remote · 2025</div></div>
-          <div class="tlr">AI Engineering Intern</div>
-          <div class="tld">April 2025 — June 2025</div>
-          <p class="tldesc">Worked remotely for a US‑based company on advanced ML model optimization and deep learning pipelines. Focused on improving model accuracy and efficiency for regression and classification tasks.</p>
-          <ul class="tll">
-            <li>Extensive <strong>hyperparameter tuning</strong> (layers, neurons, activations, learning rates) to optimize ANN performance</li>
-            <li>Applied <strong>PCA</strong> for dimensionality reduction — improved model generalization on high‑dimensional data</li>
-            <li>Transfer learning with <strong>ResNet, DenseNet, EfficientNet, YoloV9</strong> on limited datasets</li>
-            <li>Implemented <strong>LSTM &amp; GRU</strong> variants to capture long‑term dependencies &amp; reduce vanishing gradients</li>
-            <li>Advanced <strong>data augmentation</strong> (rotation, flipping, brightness, noise injection) to prevent overfitting</li>
-          </ul>
-          <div class="tltags"><span class="tg b">PyTorch</span><span class="tg b">TensorFlow</span><span class="tg">PCA</span><span class="tg">Transfer Learning</span><span class="tg">LSTM/GRU</span><span class="tg">YoloV9</span></div>
-        </div>
-      </div>
-      <div class="tl-item rv">
-        <div class="tl-dot"></div>
-        <div class="gc tlc">
-          <div class="tltop"><div class="tlco">Comrex Pvt Ltd — Islamabad</div><div class="tlb">On‑site · 2024</div></div>
-          <div class="tlr">AI Engineering Intern</div>
-          <div class="tld">July 2024 — September 2024</div>
-          <p class="tldesc">Built production‑ready Generative AI &amp; Agentic AI systems. Designed scalable LLM pipelines and reusable AI components for real‑world deployment.</p>
-          <ul class="tll">
-            <li>Built <strong>RAG pipelines</strong> using LangChain + vector databases for knowledge‑augmented LLM responses</li>
-            <li>Developed <strong>multi‑step reasoning workflows</strong> with LangChain agents &amp; chains for task automation</li>
-            <li>Built <strong>Agentic AI systems</strong> enabling LLMs to autonomously use external tools &amp; APIs</li>
-            <li>Applied <strong>prompt engineering &amp; tuning</strong> to reduce hallucinations and improve output accuracy</li>
-            <li>Integrated GenAI into <strong>chatbots, Q&amp;A systems &amp; knowledge assistants</strong></li>
-          </ul>
-          <div class="tltags"><span class="tg t">LangChain</span><span class="tg t">RAG</span><span class="tg t">LLMs</span><span class="tg t">Agentic AI</span><span class="tg">Prompt Eng.</span><span class="tg">Vector DBs</span></div>
-        </div>
-      </div>
-      <div class="tl-item rv">
-        <div class="tl-dot"></div>
-        <div class="gc tlc">
-          <div class="tltop"><div class="tlco">Ministry of IT &amp; Telecom — Islamabad</div><div class="tlb">Government · 2023</div></div>
-          <div class="tlr">AI Intern</div>
-          <div class="tld">August 2023 — October 2023</div>
-          <p class="tldesc">First professional AI experience at a national government institution. Data analysis, visualization, and ML tasks within Pakistan's digital transformation initiatives.</p>
-          <ul class="tll">
-            <li><strong>Data preprocessing &amp; EDA</strong> on structured datasets to extract actionable business insights</li>
-            <li>Built <strong>data visualizations</strong> using Python (Pandas, NumPy, Matplotlib) to identify trends &amp; metrics</li>
-            <li>Applied foundational <strong>ML techniques</strong> for prediction and classification tasks</li>
-            <li>Contributed to <strong>research on AI applications</strong> in digital transformation &amp; telecom</li>
-          </ul>
-          <div class="tltags"><span class="tg b">Python</span><span class="tg">Pandas</span><span class="tg">NumPy</span><span class="tg">Matplotlib</span><span class="tg">EDA</span><span class="tg">Scikit-learn</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects" class="sec secpad">
-  <div class="wrap">
-    <div class="ey rv">Selected Work</div>
-    <h2 class="sh rv">All Projects</h2>
-    <p class="ss rv">12 real‑world projects spanning medical AI, computer vision, NLP, agentic AI, data engineering, AgriTech, backend APIs &amp; full‑stack systems.</p>
-    <div class="pj-grid">
-
-      <!-- 01 -->
-      <div class="gc pjc rv">
-        <div class="pjtop"><span class="pjn">01 / 11</span><span class="pjtype">Medical AI · Vision</span></div>
-        <h3>Spine Disease Detection via X‑Ray</h3>
-        <p>Automated spine disease classification using deep learning on X‑ray images — high accuracy on limited labelled DICOM medical data.</p>
-        <div class="pj-metrics"><span class="metric-chip">0.90 Validation AUC</span><span class="metric-chip">4,000+ X-ray images</span></div>
-        <ul class="pjhl">
-          <li><strong>YoloV9</strong> object detection + CNN for accurate disease localization &amp; classification</li>
-          <li><strong>Grad-CAM++</strong> for visual explainability — highlights model decision regions</li>
-          <li>Transfer learning for strong performance on limited medical imaging data</li>
-          <li><strong>DICOM</strong> medical images handled via Pydicom preprocessing pipeline</li>
-        </ul>
-        <div class="pjtools"><span class="dt b">PyTorch</span><span class="dt b">YoloV9</span><span class="dt b">Grad-CAM++</span><span class="dt">OpenCV</span><span class="dt">Pydicom</span><span class="dt">CNNs</span></div>
-        <div class="pj-actions">
-          <a href="https://github.com/imaduddin005" target="_blank" class="pja pja-code"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> View Code</a>
-        </div>
-      </div>
-
-      <!-- 02 -->
-      <div class="gc pjc rv">
-        <div class="pjtop"><span class="pjn">02 / 11</span><span class="pjtype">Medical AI · Vision</span></div>
-        <h3>Brain Tumor Detection via MRI</h3>
-        <p>Deep learning system for binary brain tumor classification from MRI scans using VGG19 transfer learning — tumor vs. no‑tumor with high precision.</p>
-        <div class="pj-metrics"><span class="metric-chip">VGG19 + ImageNet pretrain</span><span class="metric-chip">Binary classification</span></div>
-        <ul class="pjhl">
-          <li><strong>VGG19</strong> pre‑trained on ImageNet, fine‑tuned for MRI brain tumor detection</li>
-          <li>Full preprocessing pipeline: <strong>resizing, normalization, one‑hot encoding</strong></li>
-          <li>Training <strong>accuracy &amp; loss visualization</strong> for model interpretability</li>
-          <li>Supports custom image inference — predict on new unseen MRI scans</li>
-        </ul>
-        <div class="pjtools"><span class="dt b">TensorFlow</span><span class="dt b">Keras</span><span class="dt b">VGG19</span><span class="dt">OpenCV</span><span class="dt">NumPy</span><span class="dt">Scikit-learn</span></div>
-        <div class="pj-actions">
-          <a href="https://github.com/imaduddin005/Brain-tumor-detection-using-Deep_Learning" target="_blank" class="pja pja-code"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> View Code</a>
-        </div>
-      </div>
-
-      <!-- 03 -->
-      <div class="gc pjc rv">
-        <div class="pjtop"><span class="pjn">03 / 11</span><span class="pjtype g">ML · AgriTech</span></div>
-        <h3>Vaccine Combo Prediction — Poultry</h3>
-        <p>ML system predicting optimal vaccine combos for chicks — tackling missing data, high‑cardinality features &amp; real agricultural complexity.</p>
-        <div class="pj-metrics"><span class="metric-chip">Stacking + boosting ensembles</span><span class="metric-chip">Full EDA → Deploy</span></div>
-        <ul class="pjhl">
-          <li><strong>Ensemble methods</strong> (stacking &amp; boosting) for robust prediction accuracy</li>
-          <li>Model‑based <strong>imputation</strong> to handle missing agricultural data records</li>
-          <li><strong>Target encoding</strong> for high‑cardinality categorical variables</li>
-          <li><strong>PCA</strong> for dimensionality reduction and improved generalization</li>
-        </ul>
-        <div class="pjtools"><span class="dt">Scikit-learn</span><span class="dt b">Ensembles</span><span class="dt">PCA</span><span class="dt">Target Encoding</span><span class="dt">Pandas</span></div>
-        <div class="pj-actions">
-          <a href="https://github.com/imaduddin005" target="_blank" class="pja pja-code"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> View Code</a>
-        </div>
-      </div>
-
-      <!-- 04 -->
-      <div class="gc pjc rv">
-        <div class="pjtop"><span class="pjn">04 / 11</span><span class="pjtype">Agentic AI · Voice</span></div>
-        <h3>Voice‑Based Personal Assistant</h3>
-        <p>Intelligent voice‑activated assistant powered by Agentic AI — processes speech, reasons via LLM agents &amp; executes real tasks through tools.</p>
-        <div class="pj-metrics"><span class="metric-chip">Whisper STT + LangChain</span><span class="metric-chip">End-to-end voice pipeline</span></div>
-        <ul class="pjhl">
-          <li><strong>OpenAI Whisper</strong> for accurate real‑time speech‑to‑text transcription</li>
-          <li><strong>LangChain agent</strong> with tool‑calling for search, Q&amp;A &amp; task execution</li>
-          <li>Autonomous <strong>multi‑step reasoning</strong> for complex user queries</li>
-          <li>Extensible architecture — easily plug in new tools &amp; capabilities</li>
-        </ul>
-        <div class="pjtools"><span class="dt t">LangChain</span><span class="dt t">Whisper</span><span class="dt t">LLM</span><span class="dt t">Agentic AI</span><span class="dt">Python</span></div>
-        <div class="pj-actions">
-          <a href="https://github.com/imaduddin005" target="_blank" class="pja pja-code"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> View Code</a>
-        </div>
-      </div>
-
-      <!-- 05 -->
-      <div class="gc pjc rv">
-        <div class="pjtop"><span class="pjn">05 / 11</span><span class="pjtype">ML · Computer Vision</span></div>
-        <h3>Human Activity Recognition Model</h3>
-        <p>ML model that classifies human activities from sensor data — deployed as a web application for real‑time inference with video support.</p>
-        <div class="pj-metrics"><span class="metric-chip">Trained .pkl model</span><span class="metric-chip">Web app deployed</span></div>
-        <ul class="pjhl">
-          <li>Trained and serialized <strong>activity classification model</strong> (.pkl) from sensor data features</li>
-          <li><strong>Feature extraction pipeline</strong> with engineered CSV features from raw activity data</li>
-          <li>Built <strong>Flask web app</strong> (app.py) for real‑time activity inference from new inputs</li>
-          <li>Supports <strong>video input</strong> for live human activity detection and classification</li>
-        </ul>
-        <div class="pjtools"><span class="dt b">Scikit-learn</span><span class="dt">Python</span><span class="dt">Pandas</span><span class="dt">Flask</span><span class="dt">Jupyter</span></div>
-        <div class="pj-actions">
-          <a href="https://github.com/imaduddin005/Human-activity-model" target="_blank" class="pja pja-code"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> View Code</a>
-        </div>
-      </div>
-
-      <!-- 06 -->
-      <div class="gc pjc rv">
-        <div class="pjtop"><span class="pjn">06 / 11</span><span class="pjtype o">Data Analysis · Telecom</span></div>
-        <h3>Big Data Analysis for Telecommunications</h3>
-        <p>Comprehensive big data analytics project for the telecom sector — full ETL pipeline, EDA, trend discovery &amp; predictive analytics on large‑scale telco datasets.</p>
-        <div class="pj-metrics"><span class="metric-chip">Large-scale telco dataset</span><span class="metric-chip">ETL + web dashboard</span></div>
-        <ul class="pjhl">
-          <li>End‑to‑end <strong>data pipeline</strong>: ingestion, cleaning, transformation on telecom datasets</li>
-          <li>Deep <strong>EDA &amp; visualization</strong> to uncover usage trends and customer patterns</li>
-          <li>Built <strong>Flask web interface</strong> (app.py) for interactive data exploration &amp; reporting</li>
-          <li>Full <strong>research report</strong> documenting methodology, findings &amp; business recommendations</li>
-        </ul>
-        <div class="pjtools"><span class="dt b">Python</span><span class="dt">Pandas</span><span class="dt">NumPy</span><span class="dt">Matplotlib</span><span class="dt">Flask</span><span class="dt">Jupyter</span></div>
-        <div class="pj-actions">
-          <a href="https://github.com/imaduddin005/-Big-Data-Analysis-for-Telecommunications" target="_blank" class="pja pja-code"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> View Code</a>
-        </div>
-      </div>
-
-      <!-- 07 -->
-      <div class="gc pjc rv">
-        <div class="pjtop"><span class="pjn">07 / 11</span><span class="pjtype o">Data Engineering · R</span></div>
-        <h3>Data Cleaning &amp; Preprocessing — Churn Dataset</h3>
-        <p>End‑to‑end data cleaning and preprocessing pipeline using both R and Python on a real customer churn dataset — preparing raw data for ML model training.</p>
-        <div class="pj-metrics"><span class="metric-chip">R + Python dual pipeline</span><span class="metric-chip">Customer churn dataset</span></div>
-        <ul class="pjhl">
-          <li><strong>R &amp; Python</strong> dual‑language pipeline for data cleaning and transformation</li>
-          <li>Handled <strong>missing values, outliers, duplicates</strong> and data type inconsistencies</li>
-          <li><strong>Feature engineering</strong> — created new variables and applied transformations</li>
-          <li>Produced <strong>clean CSV output</strong> (updated_churn_data.csv) ready for ML modelling</li>
-          <li>Full <strong>project report</strong> (PDF) documenting methodology and findings</li>
-        </ul>
-        <div class="pjtools"><span class="dt b">R</span><span class="dt b">Python</span><span class="dt">Pandas</span><span class="dt">NumPy</span><span class="dt">Jupyter</span></div>
-        <div class="pj-actions">
-          <a href="https://github.com/imaduddin005/Data-Cleaning-and-Preprocessing-Using-R" target="_blank" class="pja pja-code"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> View Code</a>
-        </div>
-      </div>
-
-      <!-- 08 -->
-      <div class="gc pjc rv">
-        <div class="pjtop"><span class="pjn">08 / 11</span><span class="pjtype p">Full Stack · MySQL</span></div>
-        <h3>Pharmacy Management System</h3>
-        <p>Full‑featured web‑based pharmacy management system built with PHP &amp; MySQL — handles medicines, customers, suppliers, invoices, stock &amp; purchase reports.</p>
-        <div class="pj-metrics"><span class="metric-chip">PHP + MySQL backend</span><span class="metric-chip">Full CRUD system</span></div>
-        <ul class="pjhl">
-          <li><strong>MySQL relational database</strong> (pharmacy.sql) — full schema for medicines, customers, suppliers</li>
-          <li>Complete <strong>CRUD operations</strong>: add/manage medicines, customers, suppliers, purchases</li>
-          <li><strong>Invoice generation</strong> (new_invoice.php) and sales &amp; purchase reporting</li>
-          <li><strong>Stock management</strong> — track medicine inventory levels in real time</li>
-          <li>Secure <strong>user authentication</strong>: login, logout, change password, profile management</li>
-        </ul>
-        <div class="pjtools"><span class="dt p">PHP</span><span class="dt p">MySQL</span><span class="dt">HTML/CSS</span><span class="dt">SQL</span></div>
-        <div class="pj-actions">
-          <a href="https://github.com/imaduddin005/Pharmacy-Management" target="_blank" class="pja pja-code"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> View Code</a>
-        </div>
-      </div>
-
-      <!-- 09 -->
-      <div class="gc pjc rv">
-        <div class="pjtop"><span class="pjn">09 / 11</span><span class="pjtype t">Agentic AI · RAG</span></div>
-        <h3>Multi-Agent Research System</h3>
-        <p>A fully agentic research pipeline: search, retrieve, write, and self-critique — built from scratch with LangChain, LangGraph &amp; LCEL, with every tool call logged and verified.</p>
-        <div class="pj-metrics"><span class="metric-chip">4-agent pipeline</span><span class="metric-chip">Tool-call verified</span></div>
-        <ul class="pjhl">
-          <li><strong>Search Agent</strong> retrieves live information via the Tavily API</li>
-          <li><strong>Reader Agent</strong> autonomously scrapes sources — PDF-aware, auto-follows arXiv papers to full text, with fallback URLs on scrape failure</li>
-          <li><strong>Writer &amp; Critic chains</strong> built with LCEL synthesize a grounded report and self-score it</li>
-          <li>Full tool-call tracing verifies agents ground answers in retrieved data, not memory</li>
-        </ul>
-        <div class="pjtools"><span class="dt t">LangChain</span><span class="dt t">LangGraph</span><span class="dt t">RAG</span><span class="dt t">Agentic AI</span><span class="dt">Gemini</span><span class="dt">Streamlit</span></div>
-        <div class="pj-actions">
-          <a href="https://github.com/imaduddin005/multi-agent-research-system" target="_blank" class="pja pja-code"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> View Code</a>
-        </div>
-      </div>
-
-      <!-- 10 -->
-      <div class="gc pjc rv">
-        <div class="pjtop"><span class="pjn">10 / 12</span><span class="pjtype o">Backend · FastAPI</span></div>
-        <h3>Patient Management API</h3>
-        <p>A RESTful patient management API built with FastAPI — demonstrates clean endpoint design, request validation, and full CRUD on patient records.</p>
-        <div class="pj-metrics"><span class="metric-chip">Full CRUD + Swagger docs</span><span class="metric-chip">Pydantic validated</span></div>
-        <ul class="pjhl">
-          <li>Complete <strong>CRUD endpoints</strong> — create, view, update (partial), delete, and sort patients by age</li>
-          <li><strong>Pydantic models</strong> for request validation, optional fields &amp; <code>Literal</code> type checks</li>
-          <li><strong>Partial updates</strong> via <code>model_dump(exclude_unset=True)</code> — only changed fields are written</li>
-          <li>Auto‑generated <strong>Swagger UI &amp; ReDoc</strong> interactive API documentation</li>
-        </ul>
-        <div class="pjtools"><span class="dt o">FastAPI</span><span class="dt">Pydantic</span><span class="dt">Python</span><span class="dt">Uvicorn</span><span class="dt">REST API</span></div>
-        <div class="pj-actions">
-          <a href="https://github.com/imaduddin005/patient-management-api" target="_blank" class="pja pja-code"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> View Code</a>
-        </div>
-      </div>
-
-      <!-- 11 -->
-      <div class="gc pjc rv">
-        <div class="pjtop"><span class="pjn">11 / 12</span><span class="pjtype t">Agentic AI · Discovery</span></div>
-        <h3>Pakistan AI Company Discovery Agent</h3>
-        <p>An agentic pipeline that discovers software houses &amp; tech companies across Pakistani cities that genuinely work with AI — built to surface real leads for AI Engineer roles, internships &amp; freelance work.</p>
-        <div class="pj-metrics"><span class="metric-chip">Deterministic-first, LLM only when ambiguous</span><span class="metric-chip">SQLite caching layer</span></div>
-        <ul class="pjhl">
-          <li><strong>Discovery + Classification agents</strong> orchestrate city search, scraping &amp; AI‑domain tagging</li>
-          <li><strong>Deterministic keyword classification</strong> first — a cached local LLM (Ollama + Gemma 3 4B) is only called on genuinely ambiguous pages, minimizing cost</li>
-          <li><strong>SQLite caching</strong> for scraped domains &amp; LLM responses — avoids re‑fetching or re‑classifying the same company twice</li>
-          <li><strong>Streamlit UI</strong> — pick a city and AI domains, get back company name, city, AI domains, website &amp; LinkedIn</li>
-        </ul>
-        <div class="pjtools"><span class="dt t">Agentic AI</span><span class="dt t">LangChain-style Agents</span><span class="dt">BeautifulSoup</span><span class="dt">SQLite</span><span class="dt">Ollama</span><span class="dt">Streamlit</span></div>
-        <div class="pj-actions">
-          <a href="https://github.com/imaduddin005/pakistan-ai-company-discovery-agent" target="_blank" class="pja pja-code"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> View Code</a>
-        </div>
-      </div>
-
-      <!-- 12 -->
-      <div class="gc pjc rv">
-        <div class="pjtop"><span class="pjn">12 / 12</span><span class="pjtype t">Agentic AI · Speech</span></div>
-        <h3>AI Video Assistant</h3>
-        <p>Turns any YouTube video or local audio/video file into a searchable transcript and chatbot — ask questions about the content and get answers grounded in what was actually said.</p>
-        <div class="pj-metrics"><span class="metric-chip">YouTube + local file support</span><span class="metric-chip">Chat over transcript</span></div>
-        <ul class="pjhl">
-          <li>Ingests <strong>YouTube links or local audio/video files</strong> and produces a full transcript</li>
-          <li>Transcript is made <strong>searchable</strong> — quickly locate where a topic is discussed in the video</li>
-          <li><strong>Chatbot interface</strong> answers natural‑language questions grounded in the video's actual content</li>
-          <li>Modular <strong>Utils</strong> pipeline separating ingestion, transcription &amp; chat logic, with test coverage</li>
-        </ul>
-        <div class="pjtools"><span class="dt t">Python</span><span class="dt t">Speech-to-Text</span><span class="dt t">Agentic AI</span><span class="dt">Transcript Search</span><span class="dt">Chatbot</span></div>
-        <div class="pj-actions">
-          <a href="https://github.com/imaduddin005/Ai-video-assistant" target="_blank" class="pja pja-code"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> View Code</a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- EDUCATION -->
-<section id="education" class="sec secpad">
-  <div class="wrap">
-    <div class="ey rv">Academic Background</div>
-    <h2 class="sh rv">Education</h2>
-    <p class="ss rv">Formal CS education running parallel with 2+ years of real‑world AI engineering experience.</p>
-    <div class="gc edu-card rv">
-      <div class="edu-ico">🎓</div>
+    <div class="hero-grid">
       <div>
-        <div class="edu-deg">Bachelor of Science — Computer Science</div>
-        <div class="edu-sch">Pak‑Austria Institute of Applied Sciences &amp; Technology</div>
-        <div class="edu-meta">Haripur, Khyber Pakhtunkhwa, Pakistan &nbsp;·&nbsp; Expected July 2026</div>
-        <p class="edu-txt">
-          BS Computer Science with a strong focus on <strong>Generative AI, Agentic AI, Deep Learning &amp; Data Engineering</strong>.
-          Alongside studies, completed <strong>3 internships</strong> and <strong>12+ independent projects</strong> spanning
-          <strong>Generative AI</strong> (LLMs, RAG pipelines, prompt engineering),
-          <strong>Agentic AI</strong> (LangChain, OpenAI Agents SDK, Pydantic AI),
-          <strong>Deep Learning</strong> (ANNs, CNNs, RNNs),
-          <strong>Backend APIs</strong> (FastAPI, Pydantic),
-          and <strong>Full‑Stack Development</strong> (PHP, MySQL, Flask).
-          Goal: full‑stack AI Engineer designing and deploying intelligent, autonomous systems at scale.
-        </p>
+        <div class="status-pill hero-anim" style="--d:0ms">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Open to Remote &amp; On-Site Roles · Islamabad, Pakistan
+        </div>
+        <div class="hero-eyebrow hero-anim" style="--d:60ms">Imad Ud Din · AI · ML · Data Engineering</div>
+        <h1 class="hero-title hero-anim" style="--d:120ms">
+          Engineering <span class="serif-em">autonomous AI,</span><br>
+          vision &amp; data systems.
+        </h1>
+
+        <div class="track-switcher hero-anim" style="--d:180ms" aria-label="Role Focus Switcher">
+          <div class="track-tabs" role="tablist">
+            <button type="button" class="track-tab active" role="tab" aria-selected="true" data-track="genai">GenAI &amp; Agentic AI</button>
+            <button type="button" class="track-tab" role="tab" aria-selected="false" data-track="aiml">AI/ML &amp; Vision</button>
+            <button type="button" class="track-tab" role="tab" aria-selected="false" data-track="data">Data Eng &amp; Analyst</button>
+          </div>
+          <p class="track-desc" id="heroTrackDesc">
+            Specializing in stateful multi-agent workflows, RAG grounding, and tool standardization using <strong>LangGraph</strong>, <strong>LangChain</strong>, <strong>MCP</strong>, and <strong>LangSmith</strong> — shipping reliable LLM automation with structured validation and human-in-the-loop control.
+          </p>
+          <div class="track-foot">
+            <div class="track-pills" id="heroTrackPills">
+              <span class="mini-pill">LangGraph</span>
+              <span class="mini-pill">MCP</span>
+              <span class="mini-pill">RAG + Chroma</span>
+              <span class="mini-pill">LangSmith</span>
+            </div>
+            <button type="button" class="track-cv-link" id="heroTrackCvBtn" onclick="openCVModal('genai')">
+              Preview GenAI CV ↗
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-ctas hero-anim" style="--d:240ms">
+          <a href="#projects" class="btn-primary">
+            Explore 12 Shipped Projects
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <button type="button" class="btn-secondary" onclick="openCVModal('genai')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            View &amp; Download 3 CVs
+          </button>
+        </div>
+
+        <div class="social-row hero-anim" style="--d:300ms">
+          <a href="https://github.com/imaduddin005" target="_blank" rel="noopener" class="soc-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            github.com/imaduddin005
+          </a>
+          <a href="https://www.linkedin.com/in/imad-u-2463a6318" target="_blank" rel="noopener" class="soc-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#0a66c2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
+          <button type="button" class="soc-pill" onclick="copyText('imadkhann005@gmail.com', 'Email copied to clipboard!')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            imadkhann005@gmail.com
+          </button>
+        </div>
       </div>
+
+      <!-- HERO RIGHT: PORTRAIT STAGE WITH FLOATING CHIPS + KPIs -->
+      <div class="hero-portrait-col hero-anim" style="--d:160ms">
+        <div class="portrait-stage">
+          <div class="portrait-ring-wrap">
+            <div class="portrait-halo" aria-hidden="true"></div>
+            <div class="portrait-circle">
+              <img src="./assets/profile-pic.png" alt="Imad Ud Din — AI, ML &amp; Data Engineer">
+            </div>
+          </div>
+
+          <div class="portrait-badges-mob">
+            <span class="float-chip fc-tl">⚡ LangGraph · MCP</span>
+            <span class="float-chip fc-tr">🎯 90%+ Val. AUC</span>
+            <span class="float-chip fc-bl">📊 19,000+ Samples</span>
+          </div>
+
+          <div class="portrait-caption">
+            <div>
+              <div class="pc-name">Imad Ud Din</div>
+              <div class="pc-sub" id="heroRoleSub">AI · ML · Data Engineer</div>
+            </div>
+            <span class="pc-badge">BS CS · PAF-IAST '26</span>
+          </div>
+        </div>
+
+        <div class="hero-kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val" data-count="90" data-suffix="%+">90%+</div>
+            <div class="kpi-lbl">Model Val. Perf</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" data-count="19" data-suffix="K+">19K+</div>
+            <div class="kpi-lbl">Curated Samples</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" data-count="3" data-suffix="">3</div>
+            <div class="kpi-lbl">Internships</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" data-count="12" data-suffix="+">12+</div>
+            <div class="kpi-lbl">Shipped Projects</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue hero-anim" style="--d:380ms">
+      <a href="#disciplines">Scroll to explore ↓</a>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact" class="sec secpad">
+<!-- THREE DISCIPLINES (WHITE SECTION + COLOR-TINTED CARDS) -->
+<section id="disciplines" class="sec-pad band-white">
   <div class="wrap">
-    <div class="ct-grid">
-      <div class="rv">
-        <div class="ey">Let's Connect</div>
-        <h2 class="ct-h2">Open to <span class="g">AI<br>Opportunities</span></h2>
-        <p class="ct-p">
-          Actively looking for <strong style="color:var(--text)">internships</strong>,
-          <strong style="color:var(--text)">freelance AI projects</strong> &amp;
-          <strong style="color:var(--text)">full‑time AI Engineering roles</strong>.
-          ML pipelines, GenAI apps, Agentic systems — ready to contribute &amp; deliver results.
-          Remote and on‑site both welcome.
-        </p>
-        <div class="ct-cards">
-          <a href="mailto:imadkhann005@gmail.com" class="ctc">
-            <div class="ctico">✉️</div>
-            <div><div class="ctl">Email</div><div class="ctv">imadkhann005@gmail.com</div></div>
-          </a>
-          <a href="https://github.com/imaduddin005" target="_blank" class="ctc">
-            <div class="ctico"><svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></div>
-            <div><div class="ctl">GitHub</div><div class="ctv">github.com/imaduddin005</div></div>
-          </a>
-          <a href="https://www.linkedin.com/in/imad-u-2463a6318" target="_blank" class="ctc">
-            <div class="ctico"><svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
-            <div><div class="ctl">LinkedIn</div><div class="ctv">linkedin.com/in/imad-u-2463a6318</div></div>
-          </a>
-          <a href="tel:+923409000168" class="ctc">
-            <div class="ctico">📞</div>
-            <div><div class="ctl">Phone / WhatsApp</div><div class="ctv">+92 340 9000168</div></div>
-          </a>
-          <a href="#" class="ctc">
-            <div class="ctico">📍</div>
-            <div><div class="ctl">Location</div><div class="ctv">Islamabad, Pakistan</div></div>
-          </a>
-        </div>
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-eyebrow">Three Specialized Profiles</div>
+        <h2 class="sec-title">Built Across Three Core Disciplines</h2>
       </div>
-      <div class="code-card rv">
-        <div class="ccbar">
-          <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
-          <span class="cff">profile.json</span>
+      <p class="sec-sub">Unified across three dedicated engineering tracks — preview any tailored resume directly.</p>
+    </div>
+
+    <div class="pillars-grid">
+      <article class="pillar-card rv" style="--stagger:0; --card-bg:#eef5ff; --card-border:rgba(37,99,235,0.2); --accent: linear-gradient(90deg, #2563eb, #38bdf8);">
+        <div class="pillar-head">
+          <div class="pillar-icon" style="color: var(--blue);">⚡</div>
+          <span class="pillar-badge" style="background: #ffffff; color: var(--blue-dark);">Track 01 · GenAI</span>
         </div>
-        <div class="ccbody">
-          <div><span class="cm">// Imad Ud Din — AI Engineer</span></div>
-          <div><span class="cb">{</span></div>
-          <div>&nbsp; <span class="ck">"name"</span>: <span class="cs">"Imad Ud Din"</span>,</div>
-          <div>&nbsp; <span class="ck">"title"</span>: <span class="cs">"AI Engineer"</span>,</div>
-          <div>&nbsp; <span class="ck">"focus"</span>: <span class="cs">"GenAI · Agentic AI · Deep Learning · Data Eng."</span>,</div>
-          <div>&nbsp; <span class="ck">"github"</span>: <span class="cs">"github.com/imaduddin005"</span>,</div>
-          <div>&nbsp; <span class="ck">"education"</span>: <span class="cs">"BS CS · 2026"</span>,</div>
-          <div>&nbsp; <span class="ck">"internships"</span>: <span class="cn">3</span>,</div>
-          <div>&nbsp; <span class="ck">"projects"</span>: <span class="cn">12</span>,</div>
-          <div>&nbsp; <span class="ck">"databases"</span>: <span class="cb">[</span><span class="cs">"MySQL"</span>, <span class="cs">"PostgreSQL"</span><span class="cb">]</span>,</div>
-          <div>&nbsp; <span class="ck">"specializations"</span>: <span class="cb">[</span></div>
-          <div>&nbsp;&nbsp;&nbsp; <span class="cs">"Deep Learning"</span>,</div>
-          <div>&nbsp;&nbsp;&nbsp; <span class="cs">"Generative AI &amp; RAG"</span>,</div>
-          <div>&nbsp;&nbsp;&nbsp; <span class="cs">"Agentic AI Systems"</span>,</div>
-          <div>&nbsp;&nbsp;&nbsp; <span class="cs">"Data Engineering &amp; ETL"</span></div>
-          <div>&nbsp; <span class="cb">]</span>,</div>
-          <div>&nbsp; <span class="ck">"status"</span>: <span class="cv">"open_to_work"</span></div>
-          <div><span class="cb">}</span></div>
+        <h3>AI Engineer &amp; Developer</h3>
+        <p>Architecting stateful multi-agent workflows, standardized MCP tool layers, grounded RAG systems, and automated AI pipelines with LangSmith observability.</p>
+        <div class="pillar-tags">
+          <span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">MCP</span><span class="tag">RAG</span><span class="tag">LangSmith</span><span class="tag">Claude / GPT</span><span class="tag">n8n</span>
+        </div>
+        <div class="pillar-foot">
+          <span style="font-size:.76rem; color:var(--navy); font-weight:700;">imad_cv.pdf</span>
+          <button type="button" class="cv-open-btn" onclick="openCVModal('genai')">Preview Resume ↗</button>
+        </div>
+      </article>
+
+      <article class="pillar-card rv" style="--stagger:1; --card-bg:#f3efff; --card-border:rgba(109,40,217,0.2); --accent: linear-gradient(90deg, #6d28d9, #2563eb);">
+        <div class="pillar-head">
+          <div class="pillar-icon" style="color: var(--violet);">🧠</div>
+          <span class="pillar-badge" style="background: #ffffff; color: var(--violet);">Track 02 · AI/ML</span>
+        </div>
+        <h3>AI/ML &amp; Vision Engineer</h3>
+        <p>End-to-end training, transfer learning, and benchmarking across 10+ CNN, YOLO, and LSTM/GRU architectures — including explainable DICOM medical imaging.</p>
+        <div class="pillar-tags">
+          <span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">YOLOv9</span><span class="tag">DenseNet</span><span class="tag">VGG19</span><span class="tag">Grad-CAM++</span><span class="tag">Pydicom</span>
+        </div>
+        <div class="pillar-foot">
+          <span style="font-size:.76rem; color:var(--navy); font-weight:700;">imad_AIML_cv.pdf</span>
+          <button type="button" class="cv-open-btn" onclick="openCVModal('aiml')">Preview Resume ↗</button>
+        </div>
+      </article>
+
+      <article class="pillar-card rv" style="--stagger:2; --card-bg:#e9faf6; --card-border:rgba(13,148,136,0.22); --accent: linear-gradient(90deg, #0d9488, #38bdf8);">
+        <div class="pillar-head">
+          <div class="pillar-icon" style="color: var(--teal);">📊</div>
+          <span class="pillar-badge" style="background: #ffffff; color: #0f766e;">Track 03 · Data</span>
+        </div>
+        <h3>Data Engineer &amp; Analyst</h3>
+        <p>Designing automated ETL pipelines, normalized MySQL &amp; PostgreSQL schemas, large-scale R/Python cleaning workflows, EDA, and interactive Streamlit dashboards.</p>
+        <div class="pillar-tags">
+          <span class="tag">Python / R</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">SQLite</span><span class="tag">ETL Pipelines</span><span class="tag">Pandas / PCA</span><span class="tag">Streamlit</span>
+        </div>
+        <div class="pillar-foot">
+          <span style="font-size:.76rem; color:var(--navy); font-weight:700;">imad_Data_Engineer.pdf</span>
+          <button type="button" class="cv-open-btn" onclick="openCVModal('data')">Preview Resume ↗</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WORK EXPERIENCE (SKY-BLUE TINT BAND + SCROLL TIMELINE) -->
+<section id="experience" class="sec-pad band-sky">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-eyebrow">Industry Experience</div>
+        <h2 class="sec-title">Three Industry Internships</h2>
+      </div>
+      <div class="exp-filters" role="group" aria-label="Filter Experience Impact">
+        <button type="button" class="filter-btn active" data-exp-filter="all">All Impact</button>
+        <button type="button" class="filter-btn" data-exp-filter="ai">GenAI &amp; Agents</button>
+        <button type="button" class="filter-btn" data-exp-filter="ml">ML &amp; Vision</button>
+        <button type="button" class="filter-btn" data-exp-filter="de">Data Pipelines</button>
+      </div>
+    </div>
+
+    <div class="timeline-shell" id="timelineShell">
+      <div class="timeline-track" aria-hidden="true">
+        <div class="timeline-fill" id="timelineFill"></div>
+      </div>
+
+      <div class="timeline">
+        <!-- ATS, UK -->
+        <div class="exp-node">
+          <span class="exp-node-dot" aria-hidden="true"></span>
+          <article class="exp-card rv" data-anim="right">
+            <div class="exp-meta">
+              <span class="exp-period">April 2025 – June 2025</span>
+              <h3 class="exp-company">ATS, UK</h3>
+              <span class="exp-loc">Remote · United Kingdom</span>
+              <div class="exp-roles">
+                <span class="exp-role-chip">AI Engineering Intern</span>
+                <span class="exp-role-chip">AI/ML Engineering Intern</span>
+                <span class="exp-role-chip">Data Pipeline Intern</span>
+              </div>
+            </div>
+            <div>
+              <div class="exp-metrics">
+                <span class="metric-badge">90%+ Validation Accuracy</span>
+                <span class="metric-badge">19,000+ Samples Curated</span>
+                <span class="metric-badge">10+ DL Models Benchmarked</span>
+              </div>
+              <ul class="exp-bullets">
+                <li data-exp-cat="ai"><span class="exp-track-pill tp-ai">GenAI</span>Designed stateful multi-agent workflows in <strong>LangGraph</strong> using conditional routing and checkpointed memory across sessions, adopting <strong>MCP (Model Context Protocol)</strong> to standardize tool integrations.</li>
+                <li data-exp-cat="ai"><span class="exp-track-pill tp-ai">GenAI</span>Implemented structured output validation, human-in-the-loop approval checkpoints, document-grounded <strong>RAG pipelines</strong> to reduce hallucinations, and end-to-end workflow tracing in <strong>LangSmith</strong>.</li>
+                <li data-exp-cat="ml"><span class="exp-track-pill tp-ml">ML/DL</span>Trained and benchmarked <strong>10+ Deep Learning models</strong> (ResNet, DenseNet, EfficientNet, YOLOv9) plus tuned <strong>LSTM &amp; GRU</strong> sequence networks, achieving <strong>90%+ validation performance</strong>.</li>
+                <li data-exp-cat="de"><span class="exp-track-pill tp-de">Data</span>Built automated ingestion-to-embedding data pipelines and curated <strong>19,000+ real-world samples</strong> with cleaning, augmentation, feature engineering, quality-control checks, and train-val-test splitting.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- Comrex Pvt Ltd -->
+        <div class="exp-node">
+          <span class="exp-node-dot" style="border-color: var(--teal);" aria-hidden="true"></span>
+          <article class="exp-card rv" data-anim="right">
+            <div class="exp-meta">
+              <span class="exp-period">July 2024 – September 2024</span>
+              <h3 class="exp-company">Comrex Pvt Ltd</h3>
+              <span class="exp-loc">On-Site · Islamabad, Pakistan</span>
+              <div class="exp-roles">
+                <span class="exp-role-chip">AI Engineering Intern</span>
+                <span class="exp-role-chip">Data / AI Engineering Intern</span>
+              </div>
+            </div>
+            <div>
+              <div class="exp-metrics">
+                <span class="metric-badge">End-to-End RAG Systems</span>
+                <span class="metric-badge">Autonomous Tool Agents</span>
+              </div>
+              <ul class="exp-bullets">
+                <li data-exp-cat="ai"><span class="exp-track-pill tp-ai">GenAI</span>Built end-to-end <strong>RAG pipelines</strong> using <strong>LangChain</strong>, vector databases, and document embeddings to power context-aware chatbots, Q&amp;A systems, and knowledge assistants.</li>
+                <li data-exp-cat="ai"><span class="exp-track-pill tp-ai">GenAI</span>Developed multi-step reasoning workflows and <strong>Agentic AI</strong> prototypes enabling LLMs to autonomously call external APIs and tools, guided by systematic prompt tuning.</li>
+                <li data-exp-cat="ml"><span class="exp-track-pill tp-ml">ML/DL</span>Developed, evaluated, and optimized ML/DL classification and prediction models through hyperparameter tuning and structured evaluation experiments.</li>
+                <li data-exp-cat="de"><span class="exp-track-pill tp-de">Data</span>Engineered automated multi-step data processing &amp; retrieval workflows, reducing repetitive manual tasks and lowering pipeline error rates.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- Ministry of IT & Telecom -->
+        <div class="exp-node">
+          <span class="exp-node-dot" style="border-color: var(--violet);" aria-hidden="true"></span>
+          <article class="exp-card rv" data-anim="right">
+            <div class="exp-meta">
+              <span class="exp-period">August 2023 – October 2023</span>
+              <h3 class="exp-company">Ministry of IT &amp; Telecom</h3>
+              <span class="exp-loc">On-Site · Islamabad, Pakistan</span>
+              <div class="exp-roles">
+                <span class="exp-role-chip">AI Intern</span>
+                <span class="exp-role-chip">Data Analyst Intern</span>
+              </div>
+            </div>
+            <div>
+              <div class="exp-metrics">
+                <span class="metric-badge">Government EDA &amp; KPIs</span>
+                <span class="metric-badge">CNN Document Classifier</span>
+              </div>
+              <ul class="exp-bullets">
+                <li data-exp-cat="de"><span class="exp-track-pill tp-de">Data</span>Conducted data preprocessing, cleaning, and <strong>exploratory data analysis (EDA)</strong> on structured government datasets using <strong>Pandas, NumPy, and Matplotlib</strong> to surface actionable KPIs.</li>
+                <li data-exp-cat="ml"><span class="exp-track-pill tp-ml">ML/DL</span>Built supervised regression &amp; classification models improved via hyperparameter tuning and <strong>PCA-based feature engineering</strong>.</li>
+                <li data-exp-cat="ml"><span class="exp-track-pill tp-ml">ML/DL</span>Applied transfer learning with pre-trained CNNs (ResNet, DenseNet, EfficientNet, YOLOv9) and LSTM/GRU sequence models, plus a <strong>CNN document classifier</strong> for scanned government records.</li>
+              </ul>
+            </div>
+          </article>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- PROJECTS GALLERY (SOFT ICE BAND) -->
+<section id="projects" class="sec-pad band-ice">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-eyebrow">Selected Work</div>
+        <h2 class="sec-title">12 Production &amp; Research Projects</h2>
+      </div>
+      <div class="exp-filters" role="group" aria-label="Filter Projects">
+        <button type="button" class="filter-btn active" data-proj-filter="all">All (12)</button>
+        <button type="button" class="filter-btn" data-proj-filter="genai">GenAI &amp; Agents (4)</button>
+        <button type="button" class="filter-btn" data-proj-filter="ml">ML &amp; Vision (4)</button>
+        <button type="button" class="filter-btn" data-proj-filter="data">Data Eng &amp; API (4)</button>
+      </div>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid"></div>
+  </div>
+</section>
+
+<!-- SKILLS (MINT + SKY GRADIENT BAND) -->
+<section id="skills" class="sec-pad band-mint-sky">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-eyebrow">Technical Arsenal</div>
+        <h2 class="sec-title">Tools, Frameworks &amp; Foundations</h2>
+      </div>
+      <p class="sec-sub">Consolidated across all three CVs — covering Generative AI orchestration, Deep Learning &amp; Medical Vision, and full-cycle Data Engineering.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card rv" style="--stagger:0" data-anim="scale">
+        <div class="skill-card-head">
+          <div class="skill-ico" style="background: var(--blue-soft); color: var(--blue);">🤖</div>
+          <h3>GenAI, LLMs &amp; Agentic AI</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="stag core-b">LangGraph</span><span class="stag core-b">LangChain</span><span class="stag core-b">MCP</span><span class="stag core-b">RAG Pipelines</span>
+          <span class="stag">Chroma Vector DB</span><span class="stag">LangSmith</span><span class="stag">OpenAI GPT</span><span class="stag">Claude &amp; Claude Code</span>
+          <span class="stag">Google Gemini</span><span class="stag">Mistral AI</span><span class="stag">Ollama (Gemma 3)</span><span class="stag">Tavily</span>
+          <span class="stag">Prompt Engineering</span><span class="stag">n8n Automation</span>
+        </div>
+      </div>
+
+      <div class="skill-card rv" style="--stagger:1" data-anim="scale">
+        <div class="skill-card-head">
+          <div class="skill-ico" style="background: var(--violet-soft); color: var(--violet);">🧠</div>
+          <h3>Machine &amp; Deep Learning</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="stag core-v">PyTorch</span><span class="stag core-v">TensorFlow</span><span class="stag core-v">Keras</span><span class="stag core-v">Scikit-learn</span>
+          <span class="stag">Supervised / Unsupervised</span><span class="stag">Transfer Learning</span><span class="stag">Ensemble Stacking &amp; Boosting</span>
+          <span class="stag">Hyperparameter Tuning</span><span class="stag">PCA</span><span class="stag">Target Encoding</span><span class="stag">Transformers</span><span class="stag">LSTM / GRU</span>
+        </div>
+      </div>
+
+      <div class="skill-card rv" style="--stagger:2" data-anim="scale">
+        <div class="skill-card-head">
+          <div class="skill-ico" style="background: var(--teal-soft); color: var(--teal);">👁️</div>
+          <h3>Computer Vision &amp; Speech</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="stag core-t">YOLOv9</span><span class="stag core-t">DenseNet</span><span class="stag core-t">ResNet</span><span class="stag">EfficientNet</span>
+          <span class="stag">VGG19</span><span class="stag">OpenCV</span><span class="stag core-t">Grad-CAM++</span><span class="stag">DICOM / Pydicom</span>
+          <span class="stag">Data Augmentation</span><span class="stag">OpenAI Whisper (STT)</span>
+        </div>
+      </div>
+
+      <div class="skill-card rv" style="--stagger:3" data-anim="scale">
+        <div class="skill-card-head">
+          <div class="skill-ico" style="background: var(--amber-soft); color: var(--amber);">📈</div>
+          <h3>Data Engineering &amp; EDA</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="stag core-a">ETL / Data Pipelines</span><span class="stag core-a">Data Cleaning</span><span class="stag core-a">EDA &amp; Statistical Analysis</span>
+          <span class="stag">Pandas</span><span class="stag">NumPy</span><span class="stag">Matplotlib</span><span class="stag">Feature Engineering</span>
+          <span class="stag">BeautifulSoup</span><span class="stag">pypdf</span><span class="stag">Streamlit</span><span class="stag">Automated Reporting</span>
+        </div>
+      </div>
+
+      <div class="skill-card rv" style="--stagger:4" data-anim="scale">
+        <div class="skill-card-head">
+          <div class="skill-ico" style="background: var(--blue-soft); color: var(--blue);">🗄️</div>
+          <h3>Languages, APIs &amp; Databases</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="stag core-b">Python</span><span class="stag core-b">SQL</span><span class="stag core-b">R</span><span class="stag">C++</span><span class="stag">PHP</span>
+          <span class="stag core-b">FastAPI</span><span class="stag">Flask</span><span class="stag">Pydantic</span><span class="stag">REST APIs</span>
+          <span class="stag">MySQL</span><span class="stag">PostgreSQL</span><span class="stag">SQLite</span>
+        </div>
+      </div>
+
+      <div class="skill-card rv" style="--stagger:5" data-anim="scale">
+        <div class="skill-card-head">
+          <div class="skill-ico" style="background: var(--teal-soft); color: var(--teal);">🛠️</div>
+          <h3>Cloud, DevOps &amp; Tooling</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="stag core-t">Docker</span><span class="stag core-t">Git &amp; GitHub</span><span class="stag">CLI Tooling</span><span class="stag">Uvicorn</span>
+          <span class="stag">Jupyter Notebook</span><span class="stag">Google Colab</span><span class="stag">Kaggle</span><span class="stag">VS Code</span><span class="stag">Relational Schema Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & CREDENTIALS (WHITE SECTION WITH NAVY EDUCATION SPOTLIGHT) -->
+<section id="education" class="sec-pad band-white">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-eyebrow">Academic &amp; Certifications</div>
+        <h2 class="sec-title">Education &amp; Credentials</h2>
+      </div>
+      <p class="sec-sub">Formal Computer Science degree paired with three industry internships and verified AI tooling certifications.</p>
+    </div>
+
+    <div class="edu-cred-grid">
+      <div class="edu-box rv" data-anim="left">
+        <div class="edu-top">
+          <div class="edu-emblem" aria-hidden="true">🎓</div>
+          <div>
+            <h3>Bachelor of Science in Computer Science</h3>
+            <div class="edu-uni">Pak-Austria Institute of Applied Sciences &amp; Technology (PAF-IAST)</div>
+            <div class="edu-meta">Haripur, KPK, Pakistan · October 2022 – June 2026</div>
+          </div>
+        </div>
+        <p class="edu-summary">
+          Completed three industry internships spanning AI/ML engineering, LLM/RAG development, data pipelines, and government data analytics while maintaining full-time CS studies and shipping 12+ end-to-end projects.
+        </p>
+        <div style="font-family:var(--f-mono); font-size:.71rem; font-weight:700; color:#7dd3fc; text-transform:uppercase; margin-bottom:.65rem;">Core Focus Areas</div>
+        <div class="pillar-tags" style="margin-bottom:0;">
+          <span class="edu-tag">Artificial Intelligence</span><span class="edu-tag">Machine Learning</span><span class="edu-tag">Deep Learning</span><span class="edu-tag">Generative AI</span>
+          <span class="edu-tag">Agentic AI</span><span class="edu-tag">Computer Vision</span><span class="edu-tag">Data Science</span><span class="edu-tag">Software Engineering</span>
+        </div>
+      </div>
+
+      <div class="cred-box rv" data-anim="right">
+        <div style="font-family:var(--f-mono); font-size:.72rem; font-weight:700; color:var(--teal); text-transform:uppercase; letter-spacing:.1em; margin-bottom:1rem;">Verified Credentials</div>
+        <div class="cred-stack">
+          <div class="cred-item">
+            <div class="cred-issuer">✓ Anthropic</div>
+            <h4>Claude Code 101</h4>
+            <p>Completion credential covering agentic software engineering workflows, CLI automation, and IDE delegation using Anthropic's Claude Code.</p>
+          </div>
+          <div class="cred-item">
+            <div class="cred-issuer">✓ Anthropic · UCC · Ringling · HEA</div>
+            <h4>AI Fluency: Framework &amp; Foundations</h4>
+            <p>Foundational AI fluency credential co-developed with University College Cork, Ringling College of Art + Design, and the Higher Education Authority.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME VAULT & CONTACT STUDIO (PERIWINKLE-SKY BAND + NAVY CODE CARD) -->
+<section id="contact" class="sec-pad band-periwinkle">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-eyebrow">Resume Vault &amp; Contact</div>
+        <h2 class="sec-title">Download Tailored CVs or Say Hello</h2>
+      </div>
+      <p class="sec-sub">Hiring for a specific role? Preview or download any of Imad's three specialized resumes directly, or reach out to collaborate.</p>
+    </div>
+
+    <div class="cv-vault-grid">
+      <div class="cv-card rv" style="--stagger:0" data-anim="scale">
+        <div class="cv-card-top">
+          <span class="cv-file-tag">imad_cv.pdf</span>
+          <span style="font-size:.75rem; font-weight:700; color:var(--blue);">GenAI / Agents</span>
+        </div>
+        <h4>AI Engineer &amp; Developer CV</h4>
+        <p>Focused on LangGraph, MCP, RAG pipelines, LangSmith, multi-agent systems, and AI workflow automation.</p>
+        <div class="cv-card-actions">
+          <button type="button" class="btn-cv-sm" onclick="openCVModal('genai')">Preview</button>
+          <a href="./imad_cv.pdf" download class="btn-cv-sm solid">Download ↓</a>
+        </div>
+      </div>
+
+      <div class="cv-card rv" style="--stagger:1" data-anim="scale">
+        <div class="cv-card-top">
+          <span class="cv-file-tag" style="background:var(--violet-soft); color:var(--violet);">imad_AIML_cv.pdf</span>
+          <span style="font-size:.75rem; font-weight:700; color:var(--violet);">ML / Vision</span>
+        </div>
+        <h4>AI/ML Engineer CV</h4>
+        <p>Focused on PyTorch, TensorFlow, YOLOv9, DenseNet, VGG19, Grad-CAM++, medical imaging, and predictive modeling.</p>
+        <div class="cv-card-actions">
+          <button type="button" class="btn-cv-sm" onclick="openCVModal('aiml')">Preview</button>
+          <a href="./imad_AIML_cv.pdf" download class="btn-cv-sm solid">Download ↓</a>
+        </div>
+      </div>
+
+      <div class="cv-card rv" style="--stagger:2" data-anim="scale">
+        <div class="cv-card-top">
+          <span class="cv-file-tag" style="background:var(--teal-soft); color:#0f766e;">imad_Data_Engineer.pdf</span>
+          <span style="font-size:.75rem; font-weight:700; color:var(--teal);">Data / Analytics</span>
+        </div>
+        <h4>Data Engineer &amp; Analyst CV</h4>
+        <p>Focused on ETL pipelines, MySQL &amp; PostgreSQL schema design, R/Python cleaning, telecom big data, and Streamlit.</p>
+        <div class="cv-card-actions">
+          <button type="button" class="btn-cv-sm" onclick="openCVModal('data')">Preview</button>
+          <a href="./imad_Data_Engineer.pdf" download class="btn-cv-sm solid">Download ↓</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="ct-list rv" data-anim="left">
+        <div class="ct-row">
+          <a href="mailto:imadkhann005@gmail.com" class="ct-left" style="text-decoration:none; flex:1;">
+            <div class="ct-ico">✉️</div>
+            <div>
+              <div class="ct-lbl">Email</div>
+              <div class="ct-val">imadkhann005@gmail.com</div>
+            </div>
+          </a>
+          <button type="button" class="copy-btn" onclick="copyText('imadkhann005@gmail.com', 'Email copied!')">Copy</button>
+        </div>
+
+        <div class="ct-row">
+          <a href="tel:+923409000168" class="ct-left" style="text-decoration:none; flex:1;">
+            <div class="ct-ico" style="background:var(--teal-soft); color:var(--teal);">📞</div>
+            <div>
+              <div class="ct-lbl">Phone / WhatsApp</div>
+              <div class="ct-val">+92-340-9000168</div>
+            </div>
+          </a>
+          <button type="button" class="copy-btn" onclick="copyText('+92-340-9000168', 'Phone number copied!')">Copy</button>
+        </div>
+
+        <a href="https://github.com/imaduddin005" target="_blank" rel="noopener" class="ct-row">
+          <div class="ct-left">
+            <div class="ct-ico" style="background:#f1f5f9; color:var(--navy);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            </div>
+            <div>
+              <div class="ct-lbl">GitHub</div>
+              <div class="ct-val">github.com/imaduddin005</div>
+            </div>
+          </div>
+          <span style="font-weight:700; color:var(--muted);">↗</span>
+        </a>
+
+        <a href="https://www.linkedin.com/in/imad-u-2463a6318" target="_blank" rel="noopener" class="ct-row">
+          <div class="ct-left">
+            <div class="ct-ico" style="background:#eff6ff; color:#0a66c2;">in</div>
+            <div>
+              <div class="ct-lbl">LinkedIn</div>
+              <div class="ct-val">linkedin.com/in/imad-u-2463a6318</div>
+            </div>
+          </div>
+          <span style="font-weight:700; color:var(--muted);">↗</span>
+        </a>
+
+        <div class="ct-row">
+          <div class="ct-left">
+            <div class="ct-ico" style="background:var(--amber-soft); color:var(--amber);">📍</div>
+            <div>
+              <div class="ct-lbl">Base Location</div>
+              <div class="ct-val">Islamabad, Pakistan · Remote Ready</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="json-card rv" data-anim="right">
+        <div class="json-bar">
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <div class="win-dots"><span></span><span></span><span></span></div>
+            <span class="json-file">imad_profile.json</span>
+          </div>
+          <button type="button" class="json-copy-btn" onclick="copyProfileJSON()">Copy JSON</button>
+        </div>
+        <pre class="json-body" id="profileJsonPre"><span class="jc">// Unified Profile Across 3 Specialized CVs</span>
+{
+  <span class="jk">"name"</span>: <span class="js">"Imad Ud Din"</span>,
+  <span class="jk">"location"</span>: <span class="js">"Islamabad, Pakistan"</span>,
+  <span class="jk">"education"</span>: <span class="js">"BS Computer Science · PAF-IAST (2022–2026)"</span>,
+  <span class="jk">"tracks"</span>: [
+    <span class="js">"AI Engineer &amp; Developer (GenAI / Agentic)"</span>,
+    <span class="js">"AI/ML &amp; Computer Vision Engineer"</span>,
+    <span class="js">"Data Engineer &amp; Data Analyst"</span>
+  ],
+  <span class="jk">"internships"</span>: <span class="jn">3</span>, <span class="jc">// ATS UK, Comrex, MoITT</span>
+  <span class="jk">"shipped_projects"</span>: <span class="jn">12</span>,
+  <span class="jk">"benchmarks"</span>: {
+    <span class="jk">"curated_samples"</span>: <span class="js">"19,000+"</span>,
+    <span class="jk">"dl_models_benchmarked"</span>: <span class="js">"10+"</span>,
+    <span class="jk">"validation_performance"</span>: <span class="js">"90%+"</span>
+  },
+  <span class="jk">"availability"</span>: <span class="js">"open_to_fulltime_and_freelance"</span>
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROYAL NAVY FOOTER -->
 <footer>
-  <div class="flogo">Imad Ud Din</div>
-  <span>© 2026 Imad Ud Din — AI Engineer</span>
-  <span>Islamabad, Pakistan · <a href="mailto:imadkhann005@gmail.com">imadkhann005@gmail.com</a></span>
+  <div class="wrap foot-inner">
+    <div>
+      <strong style="color:#ffffff; font-family:var(--f-disp);">Imad Ud Din</strong> · AI, ML &amp; Data Engineer · Islamabad, Pakistan
+    </div>
+    <div class="foot-links">
+      <a href="#hero">Top</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="./imad_cv.pdf" download>GenAI CV</a>
+      <a href="./imad_AIML_cv.pdf" download>AI/ML CV</a>
+      <a href="./imad_Data_Engineer.pdf" download>Data CV</a>
+    </div>
+  </div>
 </footer>
 
+<!-- 3-CV VIEWER MODAL -->
+<div class="modal-backdrop" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle">
+  <div class="modal-box">
+    <div class="modal-bar">
+      <span class="modal-title" id="cvModalTitle">Resume &amp; CV Viewer — Imad Ud Din</span>
+      <div style="display:flex; gap:.5rem; align-items:center;">
+        <a id="cvModalDownload" href="./imad_cv.pdf" download class="btn-cv-sm solid">Download PDF ↓</a>
+        <a id="cvModalOpenTab" href="./imad_cv.pdf" target="_blank" rel="noopener" class="btn-cv-sm">New Tab ↗</a>
+        <button type="button" class="modal-close" onclick="closeCVModal()">✕ Close</button>
+      </div>
+    </div>
+    <div class="cv-modal-tabs" style="justify-content:space-between; align-items:center;">
+      <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+        <button type="button" class="cv-tab active" data-cv-key="genai" onclick="switchCV('genai')">AI Engineer (GenAI / Agents)</button>
+        <button type="button" class="cv-tab" data-cv-key="aiml" onclick="switchCV('aiml')">AI/ML Engineer (DL / Vision)</button>
+        <button type="button" class="cv-tab" data-cv-key="data" onclick="switchCV('data')">Data Engineer &amp; Analyst</button>
+      </div>
+      <div style="display:flex; gap:0.35rem;">
+        <button type="button" class="cv-tab active" id="cvModeSummaryBtn" onclick="setCVMode('summary')">Interactive Sheet</button>
+        <button type="button" class="cv-tab" id="cvModePdfBtn" onclick="setCVMode('pdf')">Raw PDF</button>
+      </div>
+    </div>
+    <div id="cvSheetWrap" class="cv-sheet-wrap"></div>
+    <iframe id="cvFrame" class="cv-frame" style="display:none;" title="Imad Ud Din Resume PDF Preview" src=""></iframe>
+  </div>
+</div>
+
+<!-- PROJECT ARCHITECTURE CASE STUDY MODAL -->
+<div class="modal-backdrop" id="projModal" role="dialog" aria-modal="true" aria-labelledby="projModalTitle">
+  <div class="modal-box" style="max-width: 900px;">
+    <div class="modal-bar">
+      <span class="modal-title" id="projModalTitle">Project Case Study</span>
+      <div style="display:flex; gap:.5rem; align-items:center;">
+        <a id="projModalRepo" href="https://github.com/imaduddin005" target="_blank" rel="noopener" class="btn-cv-sm solid">View GitHub ↗</a>
+        <button type="button" class="modal-close" onclick="closeProjModal()">✕ Close</button>
+      </div>
+    </div>
+    <div class="proj-modal-body" id="projModalBody"></div>
+  </div>
+</div>
+
 <script>
-/* PARTICLES */
-const cv=document.getElementById('bg'),cx=cv.getContext('2d');
-function resize(){cv.width=innerWidth;cv.height=innerHeight}resize();
-window.addEventListener('resize',resize);
-const pts=Array.from({length:65},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.4+.3,a:Math.random()*.35+.06}));
-function drawPts(){
-  cx.clearRect(0,0,cv.width,cv.height);
-  pts.forEach(p=>{
-    p.x+=p.vx;p.y+=p.vy;
-    if(p.x<0)p.x=cv.width;if(p.x>cv.width)p.x=0;
-    if(p.y<0)p.y=cv.height;if(p.y>cv.height)p.y=0;
-    cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);
-    cx.fillStyle=`rgba(0,229,255,${p.a})`;cx.fill();
-  });
-  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
-    const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
-    if(d<130){cx.beginPath();cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);cx.strokeStyle=`rgba(41,121,255,${.09*(1-d/130)})`;cx.lineWidth=.6;cx.stroke();}
+const TRACKS = {
+  genai: {
+    desc: 'Specializing in stateful multi-agent workflows, RAG grounding, and tool standardization using <strong>LangGraph</strong>, <strong>LangChain</strong>, <strong>MCP</strong>, and <strong>LangSmith</strong> — shipping reliable LLM automation with structured validation and human-in-the-loop control.',
+    pills: ['LangGraph', 'MCP', 'RAG + Chroma', 'LangSmith', 'n8n'],
+    cvLabel: 'Preview GenAI CV ↗',
+    roleSub: 'AI Engineer · GenAI & Agentic AI'
+  },
+  aiml: {
+    desc: 'Building end-to-end <strong>PyTorch</strong>, <strong>TensorFlow</strong>, and <strong>Computer Vision</strong> pipelines — benchmarking 10+ CNN/YOLO/LSTM models on 19,000+ curated samples and shipping explainable medical diagnostics using <strong>YOLOv9</strong>, <strong>DenseNet</strong>, and <strong>Grad-CAM++</strong>.',
+    pills: ['PyTorch', 'YOLOv9', 'DenseNet / VGG19', 'Grad-CAM++', 'Pydicom'],
+    cvLabel: 'Preview AI/ML CV ↗',
+    roleSub: 'AI/ML Engineer · DL & Vision'
+  },
+  data: {
+    desc: 'Designing automated <strong>ETL pipelines</strong>, normalized <strong>MySQL &amp; PostgreSQL</strong> schemas, and large-scale <strong>R &amp; Python</strong> data cleaning workflows — surfacing actionable KPIs through statistical analysis, PCA, and interactive <strong>Streamlit</strong> dashboards.',
+    pills: ['Python / Pandas', 'SQL / PostgreSQL', 'R Cleaning', 'ETL Pipelines', 'Streamlit'],
+    cvLabel: 'Preview Data CV ↗',
+    roleSub: 'Data Engineer & Analyst'
   }
-  requestAnimationFrame(drawPts);
+};
+
+const CVS = {
+  genai: {
+    file: './imad_cv.pdf',
+    title: 'AI Engineer & Developer CV (GenAI & Agentic AI)',
+    role: 'AI ENGINEER & DEVELOPER',
+    summary: 'AI Engineer specializing in Generative AI, Agentic AI, RAG, and AI Automation — building stateful multi-agent workflows, MCP tool integrations, and vector-grounded LLM applications.',
+    skills: ['LangGraph', 'LangChain', 'MCP', 'RAG Pipelines', 'LangSmith', 'OpenAI / Claude / Claude Code', 'n8n', 'PyTorch / TensorFlow', 'FastAPI / Docker'],
+    experience: [
+      '<strong>ATS, UK (Remote):</strong> Stateful LangGraph workflows, MCP tool standardization, HITL approvals, RAG + LangSmith tracing.',
+      '<strong>Comrex Pvt Ltd:</strong> End-to-end LangChain RAG + vector DBs, autonomous tool agents, production Q&A assistants.',
+      '<strong>Ministry of IT & Telecom:</strong> Structured gov dataset EDA, PCA ML models, CNN document classification.'
+    ],
+    projects: [
+      '<strong>AI Video Assistant:</strong> Whisper + Mistral AI parallel extraction + Chroma RAG + LangSmith.',
+      '<strong>Pakistan AI Company Discovery Agent:</strong> Deterministic + Ollama Gemma 3 + SQLite cache.',
+      '<strong>Multi-Agent Research System:</strong> 4-agent Search/Reader/Writer/Critic LCEL pipeline.',
+      '<strong>Spine Disease Detection (X-Ray):</strong> YOLOv9 + DenseNet + Grad-CAM++ + Pydicom.'
+    ]
+  },
+  aiml: {
+    file: './imad_AIML_cv.pdf',
+    title: 'AI/ML Engineer CV (Deep Learning & Computer Vision)',
+    role: 'AI/ML ENGINEER',
+    summary: 'AI/ML Engineer specializing in Machine Learning, Deep Learning, and Computer Vision — experienced across PyTorch, TensorFlow, CNNs, YOLOv9, transfer learning, and medical imaging diagnostics.',
+    skills: ['PyTorch', 'TensorFlow / Keras', 'Scikit-learn', 'YOLOv9', 'ResNet / DenseNet / EfficientNet / VGG19', 'Grad-CAM++', 'DICOM / Pydicom', 'LSTM / GRU / Transformers', 'FastAPI / Docker'],
+    experience: [
+      '<strong>ATS, UK (Remote):</strong> Curated 19,000+ samples, benchmarked 10+ DL models (90%+ performance), tuned LSTM/GRU, built RAG apps.',
+      '<strong>Comrex Pvt Ltd:</strong> Developed & tuned ML/DL models, AI multi-step workflows, Q&A assistants.',
+      '<strong>Ministry of IT & Telecom:</strong> EDA on gov data, PCA feature engineering, transfer learning CNNs & document classification.'
+    ],
+    projects: [
+      '<strong>Spine Disease Detection (X-Ray):</strong> YOLOv9 + DenseNet + Pydicom + Grad-CAM++ (0.90 AUC).',
+      '<strong>Brain Tumor Detection (MRI):</strong> VGG19 transfer learning & accuracy/loss evaluation.',
+      '<strong>Human Activity Recognition:</strong> Motion feature extraction + serialized .pkl model.',
+      '<strong>Multi-Agent Research & AI Video Assistant:</strong> GenAI/RAG supporting pipelines.'
+    ]
+  },
+  data: {
+    file: './imad_Data_Engineer.pdf',
+    title: 'Data Engineer & Data Analyst CV (ETL, SQL & EDA)',
+    role: 'DATA ENGINEER & DATA ANALYST',
+    summary: 'Data Engineer & Analyst experienced in automated ETL data pipelines, MySQL & PostgreSQL relational schema design, large-scale R/Python cleaning, EDA, and interactive Streamlit reporting.',
+    skills: ['Python / SQL / R / PHP', 'ETL & Data Pipelines', 'MySQL / PostgreSQL / SQLite', 'Pandas / NumPy / Matplotlib', 'PCA & Statistical Analysis', 'BeautifulSoup / n8n', 'Streamlit', 'FastAPI / Docker'],
+    experience: [
+      '<strong>ATS, UK (Remote):</strong> Automated doc-to-vector pipelines, curated 19,000+ samples, built validation/QC checkpoints, benchmarked 10+ models.',
+      '<strong>Comrex Pvt Ltd:</strong> Vector-DB retrieval pipelines, systematic data quality experiments, automated data workflows.',
+      '<strong>Ministry of IT & Telecom:</strong> Gov dataset cleaning/EDA, KPI visualizations, PCA models, automated document classification.'
+    ],
+    projects: [
+      '<strong>Pharmacy Management System:</strong> Normalized MySQL schema + PHP CRUD + automated sales reports.',
+      '<strong>Big Data Analysis for Telecom:</strong> Large-scale telco EDA + interactive Streamlit app + report.',
+      '<strong>Customer Churn Cleaning (R):</strong> Missing values, outliers, clean analysis-ready CSV.',
+      '<strong>Vaccine Combo Prediction (Poultry):</strong> Model-based imputation, target encoding, PCA & ensembles.'
+    ]
+  }
+};
+
+const PROJECTS = [
+  {
+    id: 'multi-agent', num: '01', cat: 'genai', catLabel: 'GenAI · Agents', img: './assets/multi-agent.svg',
+    title: 'Multi-Agent Research System',
+    desc: 'Autonomous 4-agent research pipeline (Search, Reader, Writer, Critic) built with LangChain, LCEL & Google Gemini — verifying every tool call.',
+    metrics: ['4-Agent Pipeline', '1–10 Self-Critique', 'Streamlit + CLI'],
+    bullets: [
+      'Search Agent retrieves live sources via Tavily API with arXiv abstract-to-PDF resolution.',
+      'Reader Agent scrapes sources with BeautifulSoup & pypdf including fallback URL handling.',
+      'Writer & Critic chains synthesize grounded reports and log every tool call for traceability.'
+    ],
+    stack: ['LangChain', 'Google Gemini', 'Tavily API', 'BeautifulSoup', 'pypdf', 'Streamlit'],
+    arch: [
+      'Search Agent dispatches targeted Tavily queries and ranks domain trustworthiness.',
+      'Reader Agent parses HTML/PDF full text and automatically resolves arXiv PDF papers.',
+      'Writer Chain (LCEL) structures findings strictly from retrieved evidence.',
+      'Critic Chain scores output (1–10), flags gaps, and emits a verified final verdict.'
+    ],
+    repo: 'https://github.com/imaduddin005/multi-agent-research-system'
+  },
+  {
+    id: 'video-ai', num: '02', cat: 'genai', catLabel: 'GenAI · RAG', img: './assets/video-ai.svg',
+    title: 'AI Video Assistant',
+    desc: 'End-to-end Whisper transcription, Mistral AI parallel summarization, and per-session Chroma RAG chatbot over YouTube or local media.',
+    metrics: ['Whisper + Mistral AI', 'Per-Session Chroma DB', 'LangSmith Traced'],
+    bullets: [
+      'Transcribes YouTube URLs or local audio/video via OpenAI Whisper speech-to-text.',
+      'Runs summarization, action-item, and key-decision extraction in parallel via Mistral AI.',
+      'Per-session Chroma vector store keeps Q&A strictly grounded; traced via LangSmith.'
+    ],
+    stack: ['Whisper', 'Mistral AI', 'Chroma DB', 'RAG', 'LangSmith', 'Streamlit'],
+    arch: [
+      'Media ingestion pipeline extracts audio tracks from YouTube or local video/audio files.',
+      'Whisper produces timestamped transcripts fed into parallel Mistral AI extraction chains.',
+      'Transcript chunks are embedded into a clean per-session Chroma vector index.',
+      'LangSmith tracks prompt latency and token spend across both Streamlit UI and CLI.'
+    ],
+    repo: 'https://github.com/imaduddin005/Ai-video-assistant'
+  },
+  {
+    id: 'discovery-agent', num: '03', cat: 'genai', catLabel: 'Agentic · Scraping', img: './assets/discovery-agent.svg',
+    title: 'Pakistan AI Company Discovery Agent',
+    desc: 'Autonomous discovery & hybrid classification pipeline mapping tech companies working on AI across Pakistani cities with SQLite caching.',
+    metrics: ['Hybrid Rule + Local LLM', 'SQLite Cache Layer', 'City & Domain Filter'],
+    bullets: [
+      'Automated web search & BeautifulSoup scraping across Islamabad, Lahore, and Karachi.',
+      'Deterministic rule-based classifier first; Ollama (Gemma 3) called only on ambiguous cases.',
+      'SQLite cache eliminates redundant network fetches and LLM re-classification costs.'
+    ],
+    stack: ['Python', 'Ollama (Gemma 3)', 'SQLite', 'BeautifulSoup', 'Streamlit', 'CLI'],
+    arch: [
+      'City-scoped search discovers candidate software houses and scrapes company pages.',
+      'Fast deterministic keyword matcher classifies clear AI domains at zero token cost.',
+      'Ambiguous pages route to a local Ollama + Gemma 3 classifier for contextual tagging.',
+      'Results persist in SQLite and render in a filterable Streamlit & CLI directory.'
+    ],
+    repo: 'https://github.com/imaduddin005/pakistan-ai-company-discovery-agent'
+  },
+  {
+    id: 'voice-assistant', num: '04', cat: 'genai', catLabel: 'Agentic · Speech', img: './assets/voice-assistant.svg',
+    title: 'Voice-Based Personal Assistant',
+    desc: 'Voice-activated autonomous assistant pairing OpenAI Whisper speech recognition with multi-step LangChain tool-calling agents.',
+    metrics: ['Whisper STT', 'Tool-Calling Agent', 'Extensible Plugins'],
+    bullets: [
+      'Captures spoken commands and converts speech to text in real time with Whisper.',
+      'LangChain agent orchestrates multi-step reasoning across search and Q&A tools.',
+      'Modular tool interface makes plugging in new automation actions straightforward.'
+    ],
+    stack: ['Python', 'OpenAI Whisper', 'LangChain', 'Agentic AI', 'LLM Tools'],
+    arch: [
+      'Audio input stream passes through OpenAI Whisper for accurate transcription.',
+      'LangChain reasoning agent parses user intent and selects appropriate external tools.',
+      'Multi-step execution loop aggregates tool outputs into concise spoken/text responses.'
+    ],
+    repo: 'https://github.com/imaduddin005'
+  },
+  {
+    id: 'spine-xray', num: '05', cat: 'ml', catLabel: 'Medical AI · CV', img: './assets/spine-xray.svg',
+    title: 'Spine Disease Detection via X-Ray',
+    desc: 'End-to-end clinical imaging pipeline combining YOLOv9 localization, DenseNet classification, DICOM handling & Grad-CAM++ heatmaps.',
+    metrics: ['0.90 Validation AUC', '4,000+ X-Ray Images', 'Grad-CAM++ Explainable'],
+    bullets: [
+      'Combines YOLOv9 object detection with DenseNet classification on annotated X-ray scans.',
+      'Processes native DICOM medical scans via Pydicom with advanced data augmentation.',
+      'Transfer learning + Grad-CAM++ deliver clinical transparency on limited medical data.'
+    ],
+    stack: ['PyTorch', 'YOLOv9', 'DenseNet', 'Grad-CAM++', 'Pydicom', 'OpenCV'],
+    arch: [
+      'Pydicom ingests raw DICOM spine radiographs and applies medical normalization + augmentation.',
+      'YOLOv9 localizes spinal regions of interest across annotated vertebra boundaries.',
+      'Transfer-learned DenseNet classifies pathology with 0.90 validation AUC.',
+      'Grad-CAM++ generates visual activation overlays explaining model diagnostic focus.'
+    ],
+    repo: 'https://github.com/imaduddin005'
+  },
+  {
+    id: 'brain-mri', num: '06', cat: 'ml', catLabel: 'Medical AI · DL', img: './assets/brain-mri.svg',
+    title: 'Brain Tumor Detection via MRI',
+    desc: 'Deep learning binary MRI classifier built with TensorFlow, Keras & fine-tuned VGG19 transfer learning for tumor vs. no-tumor diagnosis.',
+    metrics: ['VGG19 ImageNet Pretrain', 'MRI Preprocessing', 'Custom Scan Inference'],
+    bullets: [
+      'Fine-tuned VGG19 convolutional backbone on preprocessed cranial MRI scan datasets.',
+      'Full preprocessing pipeline covering resizing, normalization, and label encoding.',
+      'Includes accuracy/loss learning curves and custom inference on unseen MRI scans.'
+    ],
+    stack: ['TensorFlow', 'Keras', 'VGG19', 'OpenCV', 'Scikit-learn', 'NumPy'],
+    arch: [
+      'MRI scans are standardized through resizing, intensity normalization, and one-hot encoding.',
+      'Pre-trained VGG19 convolutional blocks extract deep spatial neuroimaging features.',
+      'Custom dense classification head outputs binary tumor vs. healthy scan predictions.'
+    ],
+    repo: 'https://github.com/imaduddin005/Brain-tumor-detection-using-Deep_Learning'
+  },
+  {
+    id: 'human-activity', num: '07', cat: 'ml', catLabel: 'ML · Video CV', img: './assets/human-activity.svg',
+    title: 'Human Activity Recognition Model',
+    desc: 'Feature extraction pipeline from raw video/motion data paired with a serialized Scikit-learn classifier and lightweight Flask web app.',
+    metrics: ['Video Feature Pipeline', 'Serialized .pkl Model', 'Flask Web Inference'],
+    bullets: [
+      'Engineered tabular motion feature extraction transforming raw video into structured vectors.',
+      'Trained, validated, and serialized supervised Scikit-learn model (.pkl) for fast reuse.',
+      'Deployed lightweight Flask inference server supporting live predictions on new videos.'
+    ],
+    stack: ['Python', 'Scikit-learn', 'Feature Engineering', 'Flask', 'Pandas'],
+    arch: [
+      'Raw video frames pass through motion/pose feature extraction into structured CSV features.',
+      'Supervised classifier trained and serialized as a reusable .pkl artifact.',
+      'Flask web endpoint accepts new video inputs and returns real-time activity labels.'
+    ],
+    repo: 'https://github.com/imaduddin005/Human-activity-model'
+  },
+  {
+    id: 'vaccine-poultry', num: '08', cat: 'ml', catLabel: 'ML · AgriTech', img: './assets/vaccine-poultry.svg',
+    title: 'Vaccine Combo Prediction (Poultry)',
+    desc: 'Structured veterinary ML pipeline predicting optimal chick vaccine combinations using model-based imputation, target encoding & ensembles.',
+    metrics: ['Stacking + Boosting', 'Model-Based Imputation', 'PCA + Target Encoding'],
+    bullets: [
+      'Handled missing veterinary records via model-based imputation rather than naive drops.',
+      'Encoded high-cardinality categorical traits with target encoding and PCA reduction.',
+      'Combined stacking and boosting ensemble methods for robust multi-feature accuracy.'
+    ],
+    stack: ['Scikit-learn', 'Ensembles', 'PCA', 'Target Encoding', 'Pandas'],
+    arch: [
+      'Raw poultry dataset undergoes model-based missing value imputation.',
+      'High-cardinality variables are transformed via target encoding and PCA compression.',
+      'Stacked & boosted ensemble models predict optimal vaccine pairings.'
+    ],
+    repo: 'https://github.com/imaduddin005'
+  },
+  {
+    id: 'telecom-bigdata', num: '09', cat: 'data', catLabel: 'Data Eng · Big Data', img: './assets/telecom-bigdata.svg',
+    title: 'Big Data Analysis for Telecommunications',
+    desc: 'End-to-end telecom analytics workflow covering large-scale ETL cleaning, behavioral EDA, full technical report, and interactive dashboard.',
+    metrics: ['Large-Scale Telco Data', 'ETL + EDA Pipeline', 'Streamlit / Flask App'],
+    bullets: [
+      'Processed large-scale telecom usage logs to uncover customer behavior and peak trends.',
+      'Documented complete statistical methodology and business findings in a formal report.',
+      'Shipped interactive Streamlit & Flask web visualizations for stakeholder exploration.'
+    ],
+    stack: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Streamlit', 'Flask', 'Jupyter'],
+    arch: [
+      'Raw telco logs are ingested, deduplicated, and normalized via Pandas ETL scripts.',
+      'Exploratory analysis uncovers usage segments, anomalies, and retention drivers.',
+      'Interactive Streamlit & Flask views expose filterable charts alongside a project report.'
+    ],
+    repo: 'https://github.com/imaduddin005/-Big-Data-Analysis-for-Telecommunications'
+  },
+  {
+    id: 'churn-cleaning', num: '10', cat: 'data', catLabel: 'Data Cleaning · R', img: './assets/churn-cleaning.svg',
+    title: 'Customer Churn Data Cleaning (R & Python)',
+    desc: 'Dual-language data hygiene pipeline transforming messy real-world customer churn records into an analysis-ready dataset and PDF report.',
+    metrics: ['R + Python Pipeline', 'Outlier & NA Handling', 'Clean CSV + Report'],
+    bullets: [
+      'Resolved missing values, inconsistent string formatting, duplicates, and statistical outliers.',
+      'Engineered normalized downstream variables producing analysis-ready updated_churn_data.csv.',
+      'Delivered reproducible R scripts, Python notebooks, and full methodology report.'
+    ],
+    stack: ['R', 'Python', 'Pandas', 'NumPy', 'Data Cleaning', 'Jupyter'],
+    arch: [
+      'Ingests raw churn dataset and audits column schemas, missingness, and skew.',
+      'Applies R & Python cleaning rules for outlier capping, type casting, and imputation.',
+      'Exports validated updated_churn_data.csv ready for churn modeling.'
+    ],
+    repo: 'https://github.com/imaduddin005/Data-Cleaning-and-Preprocessing-Using-R'
+  },
+  {
+    id: 'pharmacy-db', num: '11', cat: 'data', catLabel: 'SQL · Full Stack', img: './assets/pharmacy-db.svg',
+    title: 'Pharmacy Management System',
+    desc: 'Normalized MySQL relational database and full PHP CRUD application powering inventory, customers, suppliers, invoices & automated reporting.',
+    metrics: ['Normalized MySQL Schema', 'Automated Sales Reports', 'Full Auth & CRUD'],
+    bullets: [
+      'Architected relational MySQL schema (pharmacy.sql) linking customers, stock, and suppliers.',
+      'Built live invoice generation (new_invoice.php) and automated sales & purchase reports.',
+      'Implemented real-time stock tracking and authenticated session/profile management.'
+    ],
+    stack: ['MySQL', 'PHP', 'Relational DB Design', 'SQL', 'HTML/CSS'],
+    arch: [
+      'Relational MySQL schema enforces foreign-key integrity across stock, invoices, and suppliers.',
+      'PHP backend executes CRUD workflows, authentication, and transactional invoicing.',
+      'Reporting queries aggregate live sales and purchase records for business oversight.'
+    ],
+    repo: 'https://github.com/imaduddin005/Pharmacy-Management'
+  },
+  {
+    id: 'patient-api', num: '12', cat: 'data', catLabel: 'Backend · FastAPI', img: './assets/patient-api.svg',
+    title: 'Patient Management REST API',
+    desc: 'Clean RESTful FastAPI microservice with strict Pydantic v2 validation, partial PATCH updates, age sorting, and interactive Swagger docs.',
+    metrics: ['Full CRUD + Sorting', 'Pydantic v2 Validation', 'Auto Swagger & ReDoc'],
+    bullets: [
+      'Implemented create, retrieve, partial update, delete, and age-sorted query endpoints.',
+      'Enforced strict Pydantic field validation including Literal checks and optional updates.',
+      'Used model_dump(exclude_unset=True) for safe partial writes with auto-generated OpenAPI docs.'
+    ],
+    stack: ['FastAPI', 'Pydantic', 'Python', 'Uvicorn', 'REST API', 'Swagger UI'],
+    arch: [
+      'FastAPI router validates incoming JSON payloads against typed Pydantic v2 models.',
+      'PATCH endpoint isolates modified fields via exclude_unset=True before persisting.',
+      'Interactive Swagger UI & ReDoc expose self-documenting endpoint schemas.'
+    ],
+    repo: 'https://github.com/imaduddin005/patient-management-api'
+  }
+];
+
+function renderProjects() {
+  const grid = document.getElementById('projectsGrid');
+  grid.innerHTML = PROJECTS.map((p, idx) => `
+    <article class="proj-card rv" style="--stagger:${idx % 3}" data-anim="scale" data-proj-cat="${p.cat}">
+      <div class="proj-cover">
+        <img src="${p.img}" alt="${p.title} visual diagram" loading="lazy">
+        <span class="proj-cat-badge">${p.catLabel}</span>
+        <span class="proj-num-badge">${p.num} / 12</span>
+      </div>
+      <div class="proj-body">
+        <h3 class="proj-title">${p.title}</h3>
+        <p class="proj-desc">${p.desc}</p>
+        <div class="proj-metrics">
+          ${p.metrics.map(m => `<span class="pm-chip">${m}</span>`).join('')}
+        </div>
+        <ul class="proj-highlights">
+          ${p.bullets.map(b => `<li>${b}</li>`).join('')}
+        </ul>
+        <div class="proj-stack">
+          ${p.stack.map(s => `<span class="tag">${s}</span>`).join('')}
+        </div>
+        <div class="proj-actions">
+          <button type="button" class="btn-card-detail" onclick="openProjModal('${p.id}')">Architecture &amp; Details</button>
+          <a href="${p.repo}" target="_blank" rel="noopener" class="btn-card-code">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            Code
+          </a>
+        </div>
+      </div>
+    </article>
+  `).join('');
 }
-drawPts();
 
-/* TYPED ROLE */
-const words=['AI Engineer','GenAI Builder','Agentic AI Dev','Deep Learning Eng.','Data Engineer'];
-let wi=0,ci=0,del=false;
-const rt=document.getElementById('rtype');
-function type(){
-  const w=words[wi];
-  if(!del){rt.textContent=w.slice(0,++ci);if(ci===w.length){del=true;setTimeout(type,1900);return;}}
-  else{rt.textContent=w.slice(0,--ci);if(ci===0){del=false;wi=(wi+1)%words.length;}}
-  setTimeout(type,del?55:90);
-}
-setTimeout(type,1200);
+renderProjects();
 
-/* SCROLL REVEAL */
-const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');obs.unobserve(x.target);}});},{threshold:.1});
-document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
-
-/* NAV HIGHLIGHT */
-const secs=document.querySelectorAll('section[id]');
-const links=document.querySelectorAll('.nav-links a');
-window.addEventListener('scroll',()=>{
-  let cur='';
-  secs.forEach(s=>{if(scrollY>=s.offsetTop-120)cur=s.id;});
-  links.forEach(l=>{l.style.color=l.getAttribute('href')==='#'+cur?'var(--cyan)':'';});
+/* Hero Track Switcher */
+document.querySelectorAll('.track-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const key = btn.dataset.track;
+    const data = TRACKS[key];
+    document.querySelectorAll('.track-tab').forEach(t => {
+      t.classList.toggle('active', t === btn);
+      t.setAttribute('aria-selected', t === btn ? 'true' : 'false');
+    });
+    document.getElementById('heroTrackDesc').innerHTML = data.desc;
+    document.getElementById('heroTrackPills').innerHTML = data.pills.map(p => `<span class="mini-pill">${p}</span>`).join('');
+    const cvBtn = document.getElementById('heroTrackCvBtn');
+    cvBtn.textContent = data.cvLabel;
+    cvBtn.setAttribute('onclick', `openCVModal('${key}')`);
+    document.getElementById('heroRoleSub').textContent = data.roleSub;
+  });
 });
 
-/* PDF MODAL */
-function openPDF(e){
-  e.preventDefault();
-  const modal=document.getElementById('pdfModal');
-  const frame=document.getElementById('pdfFrame');
-  const pdfUrl='https://raw.githubusercontent.com/imaduddin005/portfolio/main/resume.pdf';
-  frame.src='https://docs.google.com/gview?url='+encodeURIComponent(pdfUrl)+'&embedded=true';
-  modal.classList.add('open');
+/* Hero KPI Count-Up Animation */
+function animateKPIs() {
+  document.querySelectorAll('.kpi-val[data-count]').forEach(el => {
+    const target = parseInt(el.dataset.count, 10);
+    const suffix = el.dataset.suffix || '';
+    const dur = 950;
+    const start = performance.now();
+    function tick(now) {
+      const t = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.max(1, Math.round(target * eased)) + suffix;
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = target + suffix;
+    }
+    requestAnimationFrame(tick);
+  });
 }
-document.getElementById('pdfModal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('pdfModal').classList.remove('open');});
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  setTimeout(animateKPIs, 220);
+}
+
+/* Experience Filter */
+document.querySelectorAll('[data-exp-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const f = btn.dataset.expFilter;
+    document.querySelectorAll('[data-exp-filter]').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.exp-bullets li').forEach(li => {
+      li.classList.toggle('is-hidden', f !== 'all' && li.dataset.expCat !== f);
+    });
+  });
+});
+
+/* Project Category Filter */
+document.querySelectorAll('[data-proj-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const f = btn.dataset.projFilter;
+    document.querySelectorAll('[data-proj-filter]').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.proj-card').forEach(card => {
+      const show = f === 'all' || card.dataset.projCat === f;
+      card.classList.toggle('hidden-card', !show);
+      if (show) card.classList.add('on');
+    });
+  });
+});
+
+/* CV Modal */
+let activeCVKey = 'genai';
+let activeCVMode = 'summary';
+
+function openCVModal(key = 'genai') {
+  activeCVMode = 'summary';
+  switchCV(key);
+  document.getElementById('cvModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function setCVMode(mode) {
+  activeCVMode = mode;
+  document.getElementById('cvModeSummaryBtn').classList.toggle('active', mode === 'summary');
+  document.getElementById('cvModePdfBtn').classList.toggle('active', mode === 'pdf');
+  const sheet = document.getElementById('cvSheetWrap');
+  const frame = document.getElementById('cvFrame');
+  if (mode === 'pdf') {
+    sheet.style.display = 'none';
+    frame.style.display = 'block';
+    frame.src = CVS[activeCVKey].file + '#view=FitH';
+  } else {
+    frame.style.display = 'none';
+    frame.src = '';
+    sheet.style.display = 'block';
+  }
+}
+function switchCV(key) {
+  activeCVKey = key in CVS ? key : 'genai';
+  const cv = CVS[activeCVKey];
+  document.getElementById('cvModalTitle').textContent = cv.title;
+  document.getElementById('cvModalDownload').href = cv.file;
+  document.getElementById('cvModalOpenTab').href = cv.file;
+  document.querySelectorAll('[data-cv-key]').forEach(t => {
+    t.classList.toggle('active', t.dataset.cvKey === activeCVKey);
+  });
+  document.getElementById('cvSheetWrap').innerHTML = `
+    <div class="cv-sheet-head">
+      <div>
+        <div style="font-family:var(--f-disp); font-size:1.45rem; font-weight:800; color:var(--navy);">IMAD UD DIN</div>
+        <div style="font-family:var(--f-mono); font-size:0.78rem; font-weight:700; color:var(--blue); letter-spacing:0.08em;">${cv.role}</div>
+      </div>
+      <div style="font-size:0.78rem; color:var(--muted); text-align:right;">
+        Islamabad, Pakistan · +92-340-9000168<br>
+        imadkhann005@gmail.com · PAF-IAST BS CS (2022–2026)
+      </div>
+    </div>
+    <p style="font-size:0.88rem; color:var(--ink-2); margin-bottom:1.1rem;">${cv.summary}</p>
+    <div class="cv-sheet-grid">
+      <div class="cv-sheet-sec">
+        <h5>Work Experience</h5>
+        <ul>${cv.experience.map(e => `<li>${e}</li>`).join('')}</ul>
+      </div>
+      <div class="cv-sheet-sec">
+        <h5>Highlighted Projects</h5>
+        <ul>${cv.projects.map(p => `<li>${p}</li>`).join('')}</ul>
+      </div>
+    </div>
+    <div class="cv-sheet-sec" style="margin-top:1rem;">
+      <h5>Core Stack on This Resume</h5>
+      <div class="skill-tags">${cv.skills.map(s => `<span class="stag core-b">${s}</span>`).join('')}</div>
+    </div>
+  `;
+  setCVMode(activeCVMode);
+}
+function closeCVModal() {
+  document.getElementById('cvModal').classList.remove('open');
+  document.getElementById('cvFrame').src = '';
+  document.body.style.overflow = '';
+}
+
+/* Project Case Study Modal */
+function openProjModal(id) {
+  const p = PROJECTS.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('projModalTitle').textContent = `${p.num} · ${p.title}`;
+  document.getElementById('projModalRepo').href = p.repo;
+  document.getElementById('projModalBody').innerHTML = `
+    <div>
+      <div class="proj-modal-img">
+        <img src="${p.img}" alt="${p.title}">
+      </div>
+      <div class="proj-metrics" style="margin-top:1rem;">
+        ${p.metrics.map(m => `<span class="pm-chip">${m}</span>`).join('')}
+      </div>
+      <div class="proj-stack" style="margin-top:.75rem;">
+        ${p.stack.map(s => `<span class="tag">${s}</span>`).join('')}
+      </div>
+    </div>
+    <div>
+      <span class="sec-eyebrow" style="margin-bottom:.4rem;">${p.catLabel}</span>
+      <p style="font-size:.94rem; color:var(--navy); font-weight:600; margin-bottom:.85rem;">${p.desc}</p>
+      <div style="font-family:var(--f-mono); font-size:.72rem; font-weight:700; color:var(--muted); text-transform:uppercase; margin-top:.75rem;">Execution Pipeline</div>
+      <div class="arch-steps">
+        ${p.arch.map((step, idx) => `
+          <div class="arch-step">
+            <span class="arch-idx">${idx + 1}</span>
+            <span>${step}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  document.getElementById('projModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeProjModal() {
+  document.getElementById('projModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('cvModal').addEventListener('click', e => { if (e.target.id === 'cvModal') closeCVModal(); });
+document.getElementById('projModal').addEventListener('click', e => { if (e.target.id === 'projModal') closeProjModal(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeCVModal(); closeProjModal(); closeMobileMenu(); }
+});
+
+/* Mobile Drawer */
+const menuToggle = document.getElementById('menuToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+menuToggle.addEventListener('click', () => {
+  const isOpen = mobileMenu.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+});
+function closeMobileMenu() {
+  mobileMenu.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+}
+
+/* Clipboard & Toast */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
+}
+function copyText(text, msg) {
+  navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => showToast(text));
+}
+function copyProfileJSON() {
+  const obj = {
+    name: 'Imad Ud Din',
+    location: 'Islamabad, Pakistan',
+    education: 'BS Computer Science · PAF-IAST (2022–2026)',
+    tracks: [
+      'AI Engineer & Developer (GenAI / Agentic)',
+      'AI/ML & Computer Vision Engineer',
+      'Data Engineer & Data Analyst'
+    ],
+    internships: 3,
+    shipped_projects: 12,
+    benchmarks: { curated_samples: '19,000+', dl_models_benchmarked: '10+', validation_performance: '90%+' },
+    availability: 'open_to_fulltime_and_freelance'
+  };
+  copyText(JSON.stringify(obj, null, 2), 'Profile JSON copied!');
+}
+
+/* ========================================================
+   SCROLL PROGRESS, TIMELINE FILL, PARALLAX & REVEALS
+   ======================================================== */
+function revealVisible() {
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  document.querySelectorAll('.rv:not(.on)').forEach(el => {
+    if (el.getBoundingClientRect().top <= vh * 1.12) el.classList.add('on');
+  });
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('on');
+      obs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.05, rootMargin: '70px 0px' });
+document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+
+const scrollBar = document.getElementById('scrollProgress');
+const siteNav = document.getElementById('siteNav');
+const timelineShell = document.getElementById('timelineShell');
+const timelineFill = document.getElementById('timelineFill');
+const orb1 = document.getElementById('orb1');
+const orb2 = document.getElementById('orb2');
+const navSecs = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+let rafScheduled = false;
+function handleScrollFrame() {
+  rafScheduled = false;
+  const sy = window.scrollY;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  scrollBar.style.transform = `scaleX(${Math.min(1, sy / maxScroll)})`;
+  siteNav.classList.toggle('scrolled', sy > 36);
+
+  /* Timeline vertical draw progress */
+  if (timelineShell && timelineFill) {
+    const rect = timelineShell.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const progress = Math.min(1, Math.max(0.12, (vh * 0.68 - rect.top) / Math.max(1, rect.height)));
+    timelineFill.style.transform = `scaleY(${progress})`;
+  }
+
+  /* Subtle hero orb parallax */
+  if (orb1 && orb2 && sy < window.innerHeight * 1.2) {
+    orb1.style.transform = `translate3d(${sy * 0.04}px, ${sy * 0.12}px, 0)`;
+    orb2.style.transform = `translate3d(${-sy * 0.03}px, ${-sy * 0.08}px, 0)`;
+  }
+
+  /* Nav Scroll Spy */
+  let current = '';
+  navSecs.forEach(sec => {
+    if (sy >= sec.offsetTop - 130) current = sec.id;
+  });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+
+  revealVisible();
+}
+
+window.addEventListener('scroll', () => {
+  if (!rafScheduled) {
+    rafScheduled = true;
+    requestAnimationFrame(handleScrollFrame);
+  }
+}, { passive: true });
+window.addEventListener('load', () => { handleScrollFrame(); });
+window.addEventListener('hashchange', () => { setTimeout(handleScrollFrame, 60); });
+handleScrollFrame();
 </script>
 </body>
 </html>

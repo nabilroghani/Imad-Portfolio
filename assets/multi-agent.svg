@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" fill="none" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+
+  <defs>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#f1f5ff"/>
+      <stop offset="100%" stop-color="#effcf9"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#cbd5e1" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+<rect width="640" height="400" fill="url(#bgGrad)"/>
+<rect width="640" height="400" fill="url(#dotGrid)"/>
+
+  <g filter="url(#cardShadow)">
+    <rect x="38" y="36" width="564" height="328" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="64" y="72" font-size="13" font-weight="800" fill="#0f172a">4-Agent Autonomous Research Orchestration</text>
+    <rect x="438" y="54" width="138" height="24" rx="12" fill="#f0fdfa" stroke="#99f6e4"/>
+    <text x="507" y="70" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">TOOL-CALL VERIFIED</text>
+
+    <!-- Connector Arrows -->
+    <path d="M180 165 L202 165" stroke="#2563eb" stroke-width="2.5"/>
+    <polygon points="199,160 208,165 199,170" fill="#2563eb"/>
+    <path d="M312 165 L334 165" stroke="#0d9488" stroke-width="2.5"/>
+    <polygon points="331,160 340,165 331,170" fill="#0d9488"/>
+    <path d="M444 165 L466 165" stroke="#7c3aed" stroke-width="2.5"/>
+    <polygon points="463,160 472,165 463,170" fill="#7c3aed"/>
+
+    <!-- Agent 1: Search -->
+    <rect x="64" y="106" width="116" height="122" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+    <circle cx="122" cy="140" r="18" fill="#2563eb"/>
+    <circle cx="120" cy="138" r="6" stroke="#ffffff" stroke-width="2"/>
+    <line x1="125" y1="143" x2="130" y2="148" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+    <text x="122" y="178" font-size="12" font-weight="800" fill="#1e3a8a" text-anchor="middle">01. Search</text>
+    <text x="122" y="196" font-size="10" fill="#3b82f6" text-anchor="middle">Tavily API</text>
+    <text x="122" y="212" font-size="9.5" fill="#64748b" text-anchor="middle">Live Web Queries</text>
+
+    <!-- Agent 2: Reader -->
+    <rect x="208" y="106" width="104" height="122" rx="14" fill="#f0fdfa" stroke="#99f6e4"/>
+    <circle cx="260" cy="140" r="18" fill="#0d9488"/>
+    <rect x="253" y="131" width="14" height="18" rx="2" stroke="#ffffff" stroke-width="2"/>
+    <line x1="256" y1="138" x2="264" y2="138" stroke="#ffffff" stroke-width="1.5"/>
+    <line x1="256" y1="143" x2="264" y2="143" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="260" y="178" font-size="12" font-weight="800" fill="#134e4a" text-anchor="middle">02. Reader</text>
+    <text x="260" y="196" font-size="10" fill="#0d9488" text-anchor="middle">BS4 + pypdf</text>
+    <text x="260" y="212" font-size="9.5" fill="#64748b" text-anchor="middle">arXiv PDF Auto</text>
+
+    <!-- Agent 3: Writer -->
+    <rect x="340" y="106" width="104" height="122" rx="14" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <circle cx="392" cy="140" r="18" fill="#7c3aed"/>
+    <path d="M386 146 L398 134 M395 133 L399 137" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+    <text x="392" y="178" font-size="12" font-weight="800" fill="#4c1d95" text-anchor="middle">03. Writer</text>
+    <text x="392" y="196" font-size="10" fill="#7c3aed" text-anchor="middle">LCEL + Gemini</text>
+    <text x="392" y="212" font-size="9.5" fill="#64748b" text-anchor="middle">Grounded Draft</text>
+
+    <!-- Agent 4: Critic -->
+    <rect x="472" y="106" width="104" height="122" rx="14" fill="#fffbeb" stroke="#fde68a"/>
+    <circle cx="524" cy="140" r="18" fill="#d97706"/>
+    <path d="M517 140 L522 145 L531 135" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="524" y="178" font-size="12" font-weight="800" fill="#78350f" text-anchor="middle">04. Critic</text>
+    <text x="524" y="196" font-size="10" fill="#b45309" text-anchor="middle">1–10 Self-Score</text>
+    <text x="524" y="212" font-size="9.5" fill="#64748b" text-anchor="middle">Quality Verdict</text>
+
+    <!-- Trace Log Footer inside UI -->
+    <rect x="64" y="252" width="512" height="86" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="82" y="276" font-size="11" font-weight="700" fill="#334155">Execution Trace &amp; Self-Evaluation Output</text>
+    <rect x="82" y="290" width="142" height="30" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="153" y="309" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">Score: 9.2 / 10 ✓</text>
+    <rect x="236" y="290" width="160" height="30" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="316" y="309" font-size="10.5" font-weight="600" fill="#0d9488" text-anchor="middle">Fallback Scrape Ready</text>
+    <rect x="408" y="290" width="150" height="30" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="483" y="309" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">Streamlit UI + CLI</text>
+  </g>
+
+</svg>
